@@ -61,9 +61,6 @@
     document.querySelectorAll("[data-profile-linkedin]").forEach((element) => {
       element.href = profile.linkedin;
     });
-    document.querySelectorAll("[data-profile-whatsapp]").forEach((element) => {
-      element.href = profile.whatsapp;
-    });
     document.querySelectorAll("[data-profile-email]").forEach((element) => {
       element.href = `mailto:${profile.email}`;
       element.textContent = profile.email;
