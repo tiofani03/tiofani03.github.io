@@ -40,6 +40,7 @@
   gap: 12px;
   pointer-events: none;
   z-index: 6;
+  transform: translateZ(0);
 }
 .glass {
   pointer-events: auto;
@@ -123,9 +124,15 @@ body:has(.is-gallery) .brand {
   cursor: grab;
   isolation: isolate;
   overscroll-behavior: none;
-  background:
-    radial-gradient(circle, #20304e18 0.75px, transparent 0.95px) 0 0/24px 24px,
-    var(--paper);
+  background: var(--paper);
+}
+.is-gallery .gallery-grid {
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  background: radial-gradient(circle, #20304e18 0.75px, transparent 0.95px) 0 0 / 24px 24px;
 }
 .is-gallery .viewport::after {
   position: absolute;
@@ -175,6 +182,8 @@ body:has(.is-gallery) .brand {
   cursor: pointer;
   outline-offset: 7px;
   contain: layout paint;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .is-gallery .list a:is(:hover, :focus-visible) {
   background: transparent;
@@ -268,33 +277,6 @@ body:has(.is-gallery) .brand {
     opacity: 1;
   }
 }
-@media (hover: none), (pointer: coarse) {
-  .glass {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: #fffef9f7;
-  }
-  .is-gallery .list a {
-    will-change: transform;
-  }
-  .is-gallery .cover {
-    box-shadow: 0 4px 12px #19253b18;
-    transition: none;
-  }
-  .poster-screen-a,
-  .poster-screen-b {
-    box-shadow: 0 4px 10px #09090b33;
-  }
-  .poster-vg-aura {
-    filter: none;
-    mix-blend-mode: normal;
-    opacity: 0.45;
-  }
-  :is(.poster-crystal, .poster-sk-shield, .poster-ball, .poster-sd-mascot, .poster-qd-star, .poster-rl-badge) {
-    filter: none;
-    box-shadow: none;
-  }
-}
 @media (hover: none) {
   .is-gallery .list .project-label {
     opacity: 1;
@@ -323,7 +305,7 @@ body:has(.is-gallery) .brand {
 .archive .cover .ag-hero {
   --zoom: 1.11;
 }
-.cover :is(.ag-scene *, .ag-signal i) {
+.cover :is(.ag-scene *, .ag-signal i, .featured-art *) {
   animation: none;
 }
 .cover .featured-art {

@@ -1,6 +1,11 @@
 type Point = { x: number; y: number }
 type Slot = [x: number, y: number, width: number, height: number]
-type Tile = { element: HTMLElement; slot: Slot; echoes: Map<string, HTMLElement> }
+type Tile = {
+  element: HTMLElement
+  slot: Slot
+  echoes: Map<string, HTMLElement>
+  pool: HTMLElement[]
+}
 
 // Keep a consistent gutter across the seams of the looping canvas.
 const card = { width: 320, height: 228 }
@@ -51,12 +56,13 @@ const modes = [...root.querySelectorAll<HTMLButtonElement>('[data-mode]')]
 const reset = root.querySelector<HTMLButtonElement>('[data-zoom=reset]')!
 const fit = root.querySelector<HTMLButtonElement>('[data-zoom=fit]')!
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const coarse = matchMedia('(pointer: coarse)')
 let tiles: Tile[] = []
 let ready = false
 let gallery = false
 let compact = false
 let overview = false
+let lastPercent = ''
+let lastOverview: boolean | null = null
 let base = 1
 let zoom = 1
 let offset = { x: 0, y: 0 }
@@ -67,16 +73,20 @@ let height = 0
 const pointer = new Map<number, Point>()
 const center = () => ({ x: width / 2, y: height / 2 })
 const scale = () => base * zoom
+const grid = document.createElement('div')
+grid.className = 'gallery-grid'
+grid.setAttribute('aria-hidden', 'true')
 const echoes = document.createElement('div')
 echoes.className = 'echoes list'
 echoes.setAttribute('aria-hidden', 'true')
+viewport.prepend(grid)
 viewport.append(echoes)
 
 function addTile(element: HTMLElement, slot: Slot) {
   const [, , w, h] = slot
   element.style.width = w + 'px'
   element.style.height = h + 'px'
-  tiles.push({ element, slot, echoes: new Map() })
+  tiles.push({ element, slot, echoes: new Map(), pool: [] })
 }
 
 function layout() {
@@ -118,7 +128,6 @@ function scheduleDraw() {
 // edges of a repeating column are visible. The original links own keyboard focus.
 function draw() {
   const k = scale()
-  const isCoarse = coarse.matches
   const loop = !compact && !overview
   if (!loop) {
     const maxX = Math.max(0, (compact ? 420 : period.x / 2) * k - width * 0.26)
@@ -126,6 +135,7 @@ function draw() {
     offset.x = clamp(offset.x, -maxX, maxX)
     offset.y = clamp(offset.y, -maxY, maxY)
   }
+  const scaleStr = k.toFixed(4)
   for (const tile of tiles) {
     const {
       element,
@@ -136,13 +146,12 @@ function draw() {
     const left = width / 2 + dx - (w * k) / 2
     const top = height / 2 + dy - (h * k) / 2
     const place = (e: HTMLElement, l: number, t: number) => {
-      e.style.transform = `translate3d(${l.toFixed(1)}px,${t.toFixed(1)}px,0) scale(${k.toFixed(4)})`
+      e.style.transform = `translate3d(${l.toFixed(1)}px,${t.toFixed(1)}px,0) scale(${scaleStr})`
     }
     place(element, left, top)
     if (
-      isCoarse ||
-      (!tile.echoes.size &&
-        (!loop || (width + w * k <= period.x * k && height + h * k <= period.y * k)))
+      !tile.echoes.size &&
+      (!loop || (width + w * k <= period.x * k && height + h * k <= period.y * k))
     )
       continue
     const active = new Set<string>()
@@ -155,10 +164,15 @@ function draw() {
           const key = ix + ',' + iy
           let copy = tile.echoes.get(key)
           if (!copy) {
-            copy = element.cloneNode(true) as HTMLElement
-            copy.tabIndex = -1
-            copy.removeAttribute('data-flip-id')
-            echoes.append(copy)
+            copy = tile.pool.pop()
+            if (copy) {
+              copy.style.display = ''
+            } else {
+              copy = element.cloneNode(true) as HTMLElement
+              copy.tabIndex = -1
+              copy.removeAttribute('data-flip-id')
+              echoes.append(copy)
+            }
             tile.echoes.set(key, copy)
           }
           place(copy, left + ix * px, top + iy * py)
@@ -168,18 +182,22 @@ function draw() {
     }
     tile.echoes.forEach((copy, key) => {
       if (!active.has(key)) {
-        copy.remove()
+        copy.style.display = 'none'
+        tile.pool.push(copy)
         tile.echoes.delete(key)
       }
     })
   }
   const percent = Math.round(zoom * 100) + '%'
-  if (reset.textContent !== percent) reset.textContent = percent
-  if (fit.getAttribute('aria-pressed') !== String(overview))
-    fit.setAttribute('aria-pressed', String(overview))
-  if (!isCoarse) {
-    viewport.style.backgroundPosition = (offset.x % 24) + 'px ' + (offset.y % 24) + 'px'
+  if (lastPercent !== percent) {
+    lastPercent = percent
+    reset.textContent = percent
   }
+  if (lastOverview !== overview) {
+    lastOverview = overview
+    fit.setAttribute('aria-pressed', String(overview))
+  }
+  grid.style.transform = `translate3d(${(offset.x % 24).toFixed(1)}px,${(offset.y % 24).toFixed(1)}px,0)`
 }
 function animateTo(next: Point, level: number) {
   cancelAnimationFrame(frame)
