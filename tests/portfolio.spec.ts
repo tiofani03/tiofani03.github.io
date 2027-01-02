@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import projects from '../src/data/projects.json' with { type: 'json' }
 
 for (const width of [320, 390, 768, 1024, 1366, 1440]) {
   test('Portfolio layout at ' + width, async ({ page }, testInfo) => {
@@ -106,7 +107,7 @@ test('Animated dialog, Back, Forward and focus', async ({ page }, testInfo) => {
 test('Archive grouped detail links', async ({ page }) => {
   await page.goto('/work/')
   await expect(page.locator('.filters')).toHaveCount(0)
-  await expect(page.locator('.list:not(.echoes) a:visible')).toHaveCount(15)
+  await expect(page.locator('.list:not(.echoes) a:visible')).toHaveCount(projects.length)
   await page.locator('[data-slug=moladin]').click()
   await expect(page.getByRole('dialog')).toContainText('MOFI Finance Dashboard')
   await expect(page.getByRole('dialog')).toContainText('AFA Calculator')
