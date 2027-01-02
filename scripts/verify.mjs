@@ -8,7 +8,6 @@ const routes = [
   'work',
   'terms',
   'privacy',
-  'shorts-pipeline',
   ...projects.map((p) => 'work/' + p.slug),
 ]
 assert.equal(new Set(routes).size, routes.length, 'Duplicate route')

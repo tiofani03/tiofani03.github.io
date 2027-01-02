@@ -26,7 +26,7 @@ npm run preview
 - `src/data/work.ts` supplies engineering stories. Review the current role, dates, résumé link, wording about release responsibilities and cross-platform calling before publishing.
 - `src/styles/site.css` and `src/styles/art.css` control responsive layouts and mockups. `src/scripts/site.ts` adds motion and navigation to ordinary links.
 - The archive at `/work/` shows one cover per project in both Gallery and List views. Add artwork in `src/components/GalleryCover.astro`. Place the slug in both desktop `columns` and portrait `rows` in `src/scripts/gallery.ts`. Check the full layout with the Fit all projects button. The gallery also supports arrow keys, +/− for zoom and 0 to reset.
-- Public paths for the CV, privacy, terms and Shorts Pipeline are preserved in `public/`. The old root copies are not part of the Astro build.
+- Public paths for the CV, privacy and terms are preserved in `public/`. The old root copies are not part of the Astro build.
 - [Artwork notes](ARTWORK.md) list original generated illustrations and reused assets.
 
 ## Regression tests
