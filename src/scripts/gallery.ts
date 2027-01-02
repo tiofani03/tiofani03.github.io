@@ -5,7 +5,7 @@ type Tile = { element: HTMLElement; slot: Slot; echoes: Map<string, HTMLElement>
 // Keep a consistent gutter across the seams of the looping canvas.
 const card = { width: 320, height: 228 }
 const wide = { x: 376 * 5, y: 274 * 3 }
-const tall = { x: 356 * 2, y: 1670 }
+const tall = { x: 356 * 2, y: 1920 }
 let period = wide
 type Centers = Record<string, [number, number]>
 const wideCenters: Centers = {}
@@ -51,6 +51,7 @@ const modes = [...root.querySelectorAll<HTMLButtonElement>('[data-mode]')]
 const reset = root.querySelector<HTMLButtonElement>('[data-zoom=reset]')!
 const fit = root.querySelector<HTMLButtonElement>('[data-zoom=fit]')!
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const coarse = matchMedia('(pointer: coarse)')
 let tiles: Tile[] = []
 let ready = false
 let gallery = false
@@ -117,6 +118,7 @@ function scheduleDraw() {
 // edges of a repeating column are visible. The original links own keyboard focus.
 function draw() {
   const k = scale()
+  const isCoarse = coarse.matches
   const loop = !compact && !overview
   if (!loop) {
     const maxX = Math.max(0, (compact ? 420 : period.x / 2) * k - width * 0.26)
@@ -134,12 +136,13 @@ function draw() {
     const left = width / 2 + dx - (w * k) / 2
     const top = height / 2 + dy - (h * k) / 2
     const place = (e: HTMLElement, l: number, t: number) => {
-      e.style.transform = 'translate3d(' + l + 'px,' + t + 'px,0) scale(' + k + ')'
+      e.style.transform = `translate3d(${l.toFixed(1)}px,${t.toFixed(1)}px,0) scale(${k.toFixed(4)})`
     }
     place(element, left, top)
     if (
-      !tile.echoes.size &&
-      (!loop || (width + w * k <= period.x * k && height + h * k <= period.y * k))
+      isCoarse ||
+      (!tile.echoes.size &&
+        (!loop || (width + w * k <= period.x * k && height + h * k <= period.y * k)))
     )
       continue
     const active = new Set<string>()
@@ -174,7 +177,9 @@ function draw() {
   if (reset.textContent !== percent) reset.textContent = percent
   if (fit.getAttribute('aria-pressed') !== String(overview))
     fit.setAttribute('aria-pressed', String(overview))
-  viewport.style.backgroundPosition = (offset.x % 24) + 'px ' + (offset.y % 24) + 'px'
+  if (!isCoarse) {
+    viewport.style.backgroundPosition = (offset.x % 24) + 'px ' + (offset.y % 24) + 'px'
+  }
 }
 function animateTo(next: Point, level: number) {
   cancelAnimationFrame(frame)

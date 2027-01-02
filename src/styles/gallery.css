@@ -174,6 +174,7 @@ body:has(.is-gallery) .brand {
   border-radius: 20px;
   cursor: pointer;
   outline-offset: 7px;
+  contain: layout paint;
 }
 .is-gallery .list a:is(:hover, :focus-visible) {
   background: transparent;
@@ -184,6 +185,12 @@ body:has(.is-gallery) .brand {
 .is-gallery .moving .list a {
   cursor: grabbing;
 }
+.is-gallery .moving .list a {
+  will-change: transform;
+}
+.is-gallery .moving .cover {
+  transition: none;
+}
 .is-gallery .cover {
   display: block;
   width: 100%;
@@ -192,6 +199,7 @@ body:has(.is-gallery) .brand {
   overflow: hidden;
   position: relative;
   pointer-events: none;
+  contain: layout paint;
   box-shadow:
     0 2px 4px #1f253609,
     0 9px 21px -6px #19253b24;
@@ -258,6 +266,33 @@ body:has(.is-gallery) .brand {
   }
   .is-gallery .viewport:not(.moving) .list a:hover .project-label {
     opacity: 1;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #fffef9f7;
+  }
+  .is-gallery .list a {
+    will-change: transform;
+  }
+  .is-gallery .cover {
+    box-shadow: 0 4px 12px #19253b18;
+    transition: none;
+  }
+  .poster-screen-a,
+  .poster-screen-b {
+    box-shadow: 0 4px 10px #09090b33;
+  }
+  .poster-vg-aura {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 0.45;
+  }
+  :is(.poster-crystal, .poster-sk-shield, .poster-ball, .poster-sd-mascot, .poster-qd-star, .poster-rl-badge) {
+    filter: none;
+    box-shadow: none;
   }
 }
 @media (hover: none) {
