@@ -1,0 +1,255 @@
+---
+import type { Project } from '../data/work'
+import Film from '@lucide/astro/icons/film'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => '/gallery/nontonterus/screens/' + name + '.webp'
+const columns = [
+  { dir: 'up', screens: ['home', 'search', 'movie_list'] },
+  { dir: 'down', screens: ['detail', 'video', 'review_detail'] },
+  { dir: 'up', screens: ['all_reviews', 'detail_review', 'setting'] },
+]
+const heroColumns = [
+  { dir: 'up', screens: ['home', 'detail', 'setting'] },
+  { dir: 'down', screens: ['search', 'video', 'all_reviews'] },
+  { dir: 'up', screens: ['movie_list', 'review_detail', 'home'] },
+  { dir: 'down', screens: ['detail', 'detail_review', 'search'] },
+  { dir: 'up', screens: ['video', 'setting', 'movie_list'] },
+]
+const stack = [
+  ['Jetpack Compose', 'Material 3 reactive UI & dynamic theming'],
+  ['Voyager Navigation', 'Screen-based multi-module navigation'],
+  ['MVI + Redux State', 'Unidirectional state & side-effect handling'],
+  ['Retrofit & TMDB API', 'Trending, top-rated & upcoming movie feeds'],
+  ['Paging 3', 'Smooth paginated movie discovery & search'],
+  ['Room & DataStore', 'Offline caching & theme/language preferences'],
+  ['Koin & Lottie', 'Dependency injection & fluid motion'],
+  ['JUnit, MockK & Turbine', 'Unit-tested state & Flow emissions'],
+]
+---
+
+<nonton-story>
+  <div class="nt-progress-track" aria-hidden="true">
+    <div class="nt-progress-fill"></div>
+  </div>
+  <div class="nt-hero">
+    <div class="nt-sprockets nt-sprockets-top" aria-hidden="true"></div>
+    <div class="nt-hero-wall" aria-hidden="true">
+      {heroColumns.map((col) => (
+        <div class={'nt-hero-col nt-hero-' + col.dir}>
+          <div class="nt-hero-track">
+            {col.screens.map((file) => (
+              <img class="nt-hero-shot" decoding="async" src={src(file)} alt="" />
+            ))}
+          </div>
+          <div class="nt-hero-track" aria-hidden="true">
+            {col.screens.map((file) => (
+              <img class="nt-hero-shot" decoding="async" src={src(file)} alt="" />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="nt-hero-scrim" aria-hidden="true"></div>
+    <div class="nt-hero-brand">
+      <strong>NontonTerus</strong>
+      <span>Your cinema companion, powered by TMDB</span>
+    </div>
+    <div class="nt-sprockets nt-sprockets-bottom" aria-hidden="true"></div>
+  </div>
+  <div class="prose nt-story">
+    <div class="nt-intro">
+      <span class="nt-eyebrow">Personal Project · {project.title}</span>
+      <h1 id="detail-title">A cinema companion built{'\n'}with Compose and MVI</h1>
+      <p>
+        NontonTerus is an Android movie discovery app powered by TMDB—built to showcase reactive
+        Jetpack Compose UI, Redux-style MVI state management, dynamic theming and bilingual support.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Platform</dt>
+          <dd>Android · Jetpack Compose</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>MVI + Redux-style State</dd>
+        </div>
+        <div>
+          <dt>API &amp; Testing</dt>
+          <dd>TMDB · Paging 3 · Turbine</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="nt-band" data-reveal>
+      <Film aria-hidden="true" />
+      <h2>Trending, top-rated and upcoming movies in real time</h2>
+      <p>
+        Built around unidirectional data flow, Compose Material 3, Lottie animations and DataStore
+        preferences for instant theme and language switching.
+      </p>
+    </section>
+
+    <section class="nt-row">
+      <div data-reveal>
+        <span class="nt-eyebrow">01 / Discovery &amp; Search</span>
+        <h3>Browsing and searching TMDB smoothly</h3>
+        <p>
+          Users can explore trending, top-rated and upcoming titles via Paging 3 feeds, search movies
+          by title and open rich detail pages with ratings, trailers and reviews.
+        </p>
+        <p>
+          Room caches local data alongside Retrofit TMDB responses while Lottie animations keep empty
+          and loading transitions smooth.
+        </p>
+      </div>
+      <div class="nt-pair-showcase" data-reveal>
+        <div class="nt-device">
+          <img decoding="async" loading="lazy" src={src('home')} alt="NontonTerus home discovery feed" />
+        </div>
+        <div class="nt-device nt-secondary" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('search')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="nt-row nt-arch">
+      <div data-reveal>
+        <span class="nt-eyebrow">02 / MVI, Voyager &amp; Testing</span>
+        <h3>Predictable state verified with JUnit, MockK and Turbine</h3>
+        <p>
+          Every screen follows MVI with a single immutable state stream and explicit user intents,
+          wired together with Koin dependency injection and Voyager navigation.
+        </p>
+        <p>
+          State transitions and Kotlin Flow emissions are tested with JUnit, MockK and Turbine across
+          movie lists, details and trailer playback.
+        </p>
+      </div>
+      <div class="nt-scene" data-reveal>
+        <div class="nt-plane">
+          <img class="nt-side-left" decoding="async" src={src('movie_list')} alt="" loading="lazy" />
+          <div class="nt-featured">
+            <img decoding="async" src={src('detail')} alt="NontonTerus movie detail screen" />
+          </div>
+          <img class="nt-side-right" decoding="async" src={src('video')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="nt-row">
+      <div data-reveal>
+        <span class="nt-eyebrow">03 / Reviews, Themes &amp; Localization</span>
+        <h3>Reviews, themes and bilingual UI</h3>
+        <p>
+          Beyond browsing trailers, users can read full audience reviews, switch between Light, Dark
+          and System themes persisted via DataStore, and toggle languages seamlessly.
+        </p>
+        <p>
+          A lightweight JSON localization system (<code>strings_en.json</code> and{' '}
+          <code>strings_id.json</code>) powers both English and Bahasa Indonesia across the app.
+        </p>
+      </div>
+      <div class="nt-pair-art" data-reveal>
+        <div class="nt-device">
+          <img
+            decoding="async"
+            src={src('all_reviews')}
+            alt="NontonTerus all movie reviews screen"
+            loading="lazy"
+          />
+        </div>
+        <div class="nt-device">
+          <img
+            decoding="async"
+            src={src('setting')}
+            alt="NontonTerus theme and language settings"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="nt-stack" data-reveal aria-label="Tech stack">
+      <div class="nt-stack-head">
+        <div>
+          <span class="nt-eyebrow">Architecture &amp; Libraries</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="nt-wall" data-reveal aria-label="NontonTerus screen gallery">
+      <div class="nt-wall-copy">
+        <Layers aria-hidden="true" />
+        <span class="nt-eyebrow">Inside the app</span>
+        <h2>Every screen, built in Compose</h2>
+        <p>
+          All nine screens across trending discovery, TMDB search, movie details, trailer playback,
+          audience reviews and theme settings.
+        </p>
+      </div>
+      <div class="nt-wall-grid">
+        {columns.map((col) => (
+          <div class={'nt-col nt-col-' + col.dir}>
+            <div class="nt-col-track">
+              {col.screens.map((file) => (
+                <img class="nt-wall-shot" decoding="async" src={src(file)} alt="" loading="lazy" />
+              ))}
+            </div>
+            <div class="nt-col-track" aria-hidden="true">
+              {col.screens.map((file) => (
+                <img class="nt-wall-shot" decoding="async" src={src(file)} alt="" loading="lazy" />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="nt-reflection" data-reveal>
+      <h3>Why I built it</h3>
+      <div>
+        <p>
+          NontonTerus was built to push my Compose + MVI architecture further—combining TMDB feeds,
+          trailer playback, full reviews and Turbine-tested state flows in one clean codebase.
+        </p>
+        <p>
+          You can explore the source code on GitHub or install the APK to try the theme and language
+          switching directly.
+        </p>
+        <div class="nt-actions">
+          {project.url && (
+            <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+              View on GitHub <ArrowUpRight size={18} />
+            </a>
+          )}
+          <a
+            class="pill nt-apk"
+            href="https://drive.google.com/file/d/1BBG_1fOPoXF1ezd4Xh2ypYAI2YA7ZeP6/view?usp=sharing"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download APK <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+    <slot />
+  </div>
+</nonton-story>

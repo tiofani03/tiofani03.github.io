@@ -1,0 +1,92 @@
+---
+import AlfagiftHero from './AlfagiftHero.astro'
+import Art from './Art.astro'
+import type { Project } from '../data/work'
+import HeartPulse from '@lucide/astro/icons/heart-pulse'
+import '../styles/featured.css'
+
+interface Props {
+  project: Project
+  detail?: boolean
+  gallery?: boolean
+}
+const { project, detail = false, gallery = false } = Astro.props
+const loading = detail ? 'eager' : 'lazy'
+const { slug } = project
+const screen = (name: string) => '/gallery/' + slug + '/screens/' + name + '.webp'
+---
+
+{slug === 'alfagift' ? (
+  <AlfagiftHero still={gallery} />
+) : slug === 'livin-merchant' ? (
+  <div
+    class:list={['featured-art', { 'detail-cover': detail }, (detail || gallery) && slug]}
+    aria-hidden={detail ? undefined : 'true'}
+  >
+    {detail && (
+      <p class="fc-headline">
+        From Xamarin
+        <br /> to native Kotlin
+      </p>
+    )}
+    <div class="fc-handset fc-dashboard">
+      <img src={screen('homepage')} width="702" height="1528" loading={loading} alt="" />
+    </div>
+    <div class="fc-handset fc-ordering">
+      <img src={screen('ordering_homepage')} width="702" height="1528" loading={loading} alt="" />
+    </div>
+  </div>
+) : slug === 'moladin' ? (
+  <div
+    class:list={['featured-art', { 'detail-cover': detail }, (detail || gallery) && slug]}
+    aria-hidden={detail ? undefined : 'true'}
+  >
+    {detail && (
+      <p class="fc-headline">
+        Always Moving
+        <br /> With You
+      </p>
+    )}
+    {detail && (
+      <div class="fc-handset fc-internal">
+        <img src={screen('internal_home')} width="702" height="1250" loading={loading} alt="" />
+      </div>
+    )}
+    <div class="fc-handset fc-agent">
+      <div class="fc-agent-screen">
+        <img src={screen('agent_home')} width="702" height="1250" loading={loading} alt="" />
+        <div class="fc-financing">
+          <img src={screen('agent_home')} width="702" height="1250" loading={loading} alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+) : slug === 'lekasehat' ? (
+  <div
+    class:list={['featured-art', { 'detail-cover': detail }, (detail || gallery) && slug]}
+    aria-hidden="true"
+  >
+    <svg class="fc-pulse" viewBox="0 0 1000 180" preserveAspectRatio="none" fill="none">
+      {[0, 1].map(() => (
+        <path
+          pathLength="100"
+          d="M-10 95H83l11-22 15 42 23-101 23 146 15-65H452l22-55 29 89 18-34H829l16-33 16 58 20-101 20 133 16-57H1010"
+        />
+      ))}
+    </svg>
+    <div class="fc-device">
+      <img src={screen('home_cover')} loading={loading} alt="" />
+      <div class="fc-consult">
+        <img src={screen('home_cover')} loading={loading} alt="" />
+      </div>
+    </div>
+    <div class="fc-doctor">
+      <img src={screen('detail_dokter')} loading={loading} alt="" />
+    </div>
+    <div class="fc-icon">
+      <HeartPulse stroke-width={2.25} />
+    </div>
+  </div>
+) : (
+  <Art project={project} />
+)}

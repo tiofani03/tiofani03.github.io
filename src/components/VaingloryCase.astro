@@ -1,0 +1,281 @@
+---
+import type { Project } from '../data/work'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => '/gallery/vainglory/screens/' + name + '.webp'
+const wallColumns = [
+  { dir: 'up', screens: ['splash', 'petal_hero', 'flicker_stats'] },
+  { dir: 'down', screens: ['petal_stats', 'joule_hero', 'flicker_skill'] },
+  { dir: 'up', screens: ['flicker_hero', 'petal_skill', 'joule_stats'] },
+  { dir: 'down', screens: ['joule_skill', 'splash', 'petal_hero'] },
+  { dir: 'up', screens: ['flicker_stats', 'joule_hero', 'petal_stats'] },
+]
+const stack = [
+  ['Compose Multiplatform', 'Shared reactive UI across Android, iOS & Desktop'],
+  ['Kotlin Multiplatform', 'Common domain, networking & state logic in commonMain'],
+  ['Ktor Server', 'Custom Kotlin REST backend serving heroes & news'],
+  ['Koin DI', 'Lightweight dependency injection on server & client'],
+  ['Paging 3 & Remote Mediator', 'Smooth paginated hero feeds with offline sync'],
+  ['Room & DataStore', 'Local caching & persistent user preferences'],
+  ['Kotlinx Serialization', 'Type-safe JSON contracts across backend & KMP'],
+  ['Docker Compose', 'Containerized local API running on localhost:2121'],
+]
+---
+
+<vainglory-story>
+  <div class="vg-progress-track" aria-hidden="true">
+    <div class="vg-progress-fill"></div>
+  </div>
+
+  <div class="vg-hero" aria-hidden="true">
+    <img class="vg-hero-art" src="/gallery/vainglory/hero_kraken.webp" alt="" decoding="async" />
+    <div class="vg-aura vg-aura-core"></div>
+    <div class="vg-aura vg-aura-left"></div>
+    <div class="vg-aura vg-aura-right"></div>
+    <div class="vg-aura-flare"></div>
+    <div class="vg-energy">
+      <i class="vg-energy-arc"></i>
+      <i class="vg-energy-arc vg-energy-arc-reverse"></i>
+      <i class="vg-energy-ring"></i>
+    </div>
+    <div class="vg-aura-motes">
+      <span style="--x: 36%; --d: 0s; --dur: 4.2s; --s: 5px;"></span>
+      <span style="--x: 41%; --d: 1.1s; --dur: 5.1s; --s: 4px;"></span>
+      <span style="--x: 46%; --d: 0.5s; --dur: 4.6s; --s: 6px;"></span>
+      <span style="--x: 49%; --d: 2.3s; --dur: 5.4s; --s: 3.5px;"></span>
+      <span style="--x: 52%; --d: 1.7s; --dur: 4.3s; --s: 5px;"></span>
+      <span style="--x: 55%; --d: 0.8s; --dur: 4.9s; --s: 4px;"></span>
+      <span style="--x: 60%; --d: 2.8s; --dur: 4.5s; --s: 5.5px;"></span>
+      <span style="--x: 64%; --d: 1.4s; --dur: 5.2s; --s: 4px;"></span>
+      <span style="--x: 32%; --d: 2.1s; --dur: 4.8s; --s: 3.5px;"></span>
+      <span style="--x: 67%; --d: 0.3s; --dur: 5.5s; --s: 4.5px;"></span>
+    </div>
+  </div>
+
+  <div class="prose vg-story">
+    <div class="vg-intro">
+      <span class="vg-eyebrow">Kotlin Multiplatform · {project.title}</span>
+      <h1 id="detail-title">Halcyon Fold companion,{'\n'}shared across platforms</h1>
+      <p>
+        Born from an Android Jetpack Compose companion for Vainglory and evolved into{' '}
+        <code>vainglory-kmm</code>—sharing UI and state across Android, iOS, and Desktop while
+        consuming a dedicated Kotlin + Ktor backend.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Platform</dt>
+          <dd>Android · iOS · Desktop (KMP)</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>Compose Multiplatform · Ktor</dd>
+        </div>
+        <div>
+          <dt>Repositories</dt>
+          <dd>KMP · Backend · Android</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="vg-band" data-reveal>
+      <Sparkles aria-hidden="true" />
+      <h2>Built for the Fold—from hero stats to shared multiplatform UI</h2>
+      <p>
+        Combining rich hero catalogs, dynamic color palettes, Paging 3 offline caching, and a
+        self-hosted Ktor API inspired by the Halcyon Fold sanctuary.
+      </p>
+    </section>
+
+    <section class="vg-row">
+      <div data-reveal>
+        <span class="vg-eyebrow">01 / Hero Roster &amp; Dynamic Palette</span>
+        <h3>Exploring Halcyon Fold heroes with Compose</h3>
+        <p>
+          Players can browse the full Vainglory roster, inspect roles, positions, stats, and
+          abilities, and enjoy adaptive Material Color Palette accents derived from each hero’s
+          artwork.
+        </p>
+        <p>
+          Paging 3 with Remote Mediator and Room keeps hero lists fast and available offline
+          without blocking on network round-trips.
+        </p>
+      </div>
+      <div class="vg-trio-showcase" data-reveal>
+        <div class="vg-device">
+          <img decoding="async" loading="lazy" src={src('flicker_hero')} alt="Flicker hero overview screen" />
+        </div>
+        <div class="vg-device vg-trio-center">
+          <img decoding="async" loading="lazy" src={src('flicker_stats')} alt="Flicker stats and skins screen" />
+        </div>
+        <div class="vg-device">
+          <img decoding="async" loading="lazy" src={src('flicker_skill')} alt="Flicker Fairy Dust skill detail" />
+        </div>
+      </div>
+    </section>
+
+    <section class="vg-row vg-kmp-row">
+      <div data-reveal>
+        <span class="vg-eyebrow">02 / Kotlin Multiplatform · vainglory-kmm</span>
+        <h3>One shared Compose codebase for Android, iOS, and Desktop</h3>
+        <p>
+          <code>vainglory-kmm</code> migrates the companion into Compose Multiplatform 1.7 with
+          Kotlin 2.1, uniting shared screens, state, and business logic inside{' '}
+          <code>composeApp/src/commonMain</code>.
+        </p>
+        <p>
+          Platform entry points in <code>androidMain</code>, <code>iosMain</code>, and{' '}
+          <code>desktopMain</code> keep native wrappers thin while rendering identical Halcyon Fold
+          interfaces everywhere.
+        </p>
+      </div>
+      <div class="vg-kmp-visual" data-reveal>
+        <div class="vg-pair-phones">
+          <div class="vg-device">
+            <img decoding="async" loading="lazy" src={src('joule_hero')} alt="Joule hero screen" />
+          </div>
+          <div class="vg-device">
+            <img decoding="async" loading="lazy" src={src('joule_stats')} alt="Joule stats and abilities screen" />
+          </div>
+        </div>
+        <div class="vg-kmp-targets" aria-label="Kotlin Multiplatform targets">
+          <span>commonMain</span>
+          <ul>
+            <li>Android · Compose</li>
+            <li>iOS · MainViewController</li>
+            <li>Desktop · JVM Swing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="vg-row">
+      <div data-reveal>
+        <span class="vg-eyebrow">03 / Custom Ktor Backend · vaingloryApp-Backend</span>
+        <h3>Dedicated Kotlin API curated from Vainglory lore</h3>
+        <p>
+          Instead of relying on unstable third-party endpoints,{' '}
+          <code>vaingloryApp-Backend</code> runs a custom Ktor + Netty server with Koin DI and
+          Kotlinx Serialization, aggregating hero data and news from Vainglory Official and
+          VaingloryFire.
+        </p>
+        <p>
+          Packaged with Docker Compose so the entire catalog API spins up reproducibly on{' '}
+          <code>localhost:2121</code>.
+        </p>
+      </div>
+      <div class="vg-backend-visual" data-reveal>
+        <div class="vg-api-card" aria-label="Ktor API endpoints">
+          <div class="vg-api-head">
+            <span class="vg-dot"></span>
+            <code>ktor-netty · localhost:2121</code>
+          </div>
+          <ul>
+            <li><b>GET</b> /heroes</li>
+            <li><b>GET</b> /heroes/&#123;id&#125;</li>
+            <li><b>GET</b> /news</li>
+          </ul>
+        </div>
+        <div class="vg-pair-phones">
+          <div class="vg-device">
+            <img decoding="async" loading="lazy" src={src('petal_hero')} alt="Petal hero screen powered by Ktor API" />
+          </div>
+          <div class="vg-device">
+            <img decoding="async" loading="lazy" src={src('petal_skill')} alt="Petal skill detail powered by Ktor API" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vg-stack" data-reveal aria-label="Tech stack">
+      <div class="vg-stack-head">
+        <div>
+          <span class="vg-eyebrow">Multiplatform &amp; Backend</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="vg-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the companion</h2>
+      <p>Every hero screen from splash and roster stats to skill breakdowns.</p>
+    </section>
+
+    <section class="vg-wall-showcase" data-reveal aria-label="Vainglory screen gallery">
+      <div class="vg-wall" aria-hidden="true">
+        {wallColumns.map((col) => (
+          <div class={'vg-wall-col vg-wall-' + col.dir}>
+            <div class="vg-wall-track">
+              {col.screens.map((file) => (
+                <img class="vg-wall-shot" decoding="async" src={src(file)} alt="" loading="lazy" />
+              ))}
+            </div>
+            <div class="vg-wall-track" aria-hidden="true">
+              {col.screens.map((file) => (
+                <img class="vg-wall-shot" decoding="async" src={src(file)} alt="" loading="lazy" />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="vg-reflection" data-reveal>
+      <h3>From Android to KMP</h3>
+      <div>
+        <p>
+          Building Vainglory across three repositories—the original Jetpack Compose app, the Ktor
+          backend API, and the Kotlin Multiplatform migration—connected mobile UI craft with
+          full-stack Kotlin ownership.
+        </p>
+        <p>
+          Explore the multiplatform app, the Ktor service, or the original Android reference on
+          GitHub.
+        </p>
+        <div class="vg-actions">
+          <a
+            class="pill"
+            href="https://github.com/tiofani03/vainglory-kmm"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Vainglory KMP <ArrowUpRight size={18} />
+          </a>
+          <a
+            class="pill vg-pill-alt"
+            href="https://github.com/tiofani03/vaingloryApp-Backend"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ktor Backend <ArrowUpRight size={18} />
+          </a>
+          <a
+            class="pill vg-pill-alt"
+            href="https://github.com/tiofani03/vaingloryApp-Android"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Android Reference <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+    <slot />
+  </div>
+</vainglory-story>

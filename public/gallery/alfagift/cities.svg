@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="240" viewBox="0 0 1920 240">
+ <defs>
+  <pattern id="windows" width="14" height="18" patternUnits="userSpaceOnUse"><path fill="#ffdfa2" d="M3 3h6v9H3z"/></pattern>
+  <g id="tower"><path fill="#957790" d="M0 0h64v150H0zM7-9h50V0H7z"/><path fill="url(#windows)" d="M5 6h53v140H5z"/><path fill="#574765" opacity=".42" d="M46 0h18v150H46z"/></g>
+  <g id="tree"><path fill="#225c56" d="M0 60C-47 60-26-22 0-22S43 60 0 60"/><ellipse cx="-7" cy="12" rx="16" ry="26" fill="#4c9065"/><path stroke="#393950" stroke-width="5" d="M0 28v60m0-33 14-15"/></g>
+  <g id="house"><path fill="#f3a679" d="M0 0h112v98H0z"/><path fill="#ffe1a7" d="M0 0h85v98H0z"/><path fill="#ba4440" d="M-9 2 9-24h91l20 26Z"/><path fill="#ef6740" d="M-9 2 9-24h61L92 2Z"/><path fill="#474769" d="M9 14h21v26H9zm40 0h21v26H49zM9 60h24v38H9zm34 0h31v30H43z"/><path stroke="#ffbf69" stroke-width="3" d="M19 16v20m41-20v20m-2 28v22"/><path fill="#bd573b" d="M-4 49h120v7H-4z"/></g>
+  <g id="shop"><path fill="#ffecbc" d="M0 0h204v110H0z"/><path fill="#31375c" d="M8 42h188v62H8z"/><path stroke="#99b6c1" stroke-width="31" d="M28 46v49m36-49v49m38-49v49m38-49v49m36-49v49"/><path fill="#ec2526" d="M-4 0h212v11H-4zm0 25h212v9H-4z"/><path fill="#ffba18" d="M-4 11h212v8H-4z"/><path fill="#1264ae" d="M-4 19h212v6H-4z"/><rect x="38" y="-5" width="128" height="43" rx="7" fill="white"/><text x="102" y="23" font-family="Arial,sans-serif" text-anchor="middle" font-size="23" fill="#15539a" font-weight="900" font-style="italic">Alfa<tspan fill="#e73126">mart</tspan></text></g>
+  <g id="sign"><path stroke="#374b55" stroke-width="6" d="M0 0v102"/><rect x="-75" y="-21" width="150" height="42" rx="7" fill="#17594e" stroke="#fff9dd" stroke-width="3"/><path stroke="white" stroke-width="3" fill="none" d="M43 0h19m-8-8 8 8-8 8"/></g>
+  <g id="block">
+    <use xlink:href="#tree" x="22" y="148"/><use xlink:href="#house" x="48" y="142"/><use xlink:href="#tree" x="167" y="163"/>
+    <use xlink:href="#tree" x="424" y="153"/>
+  </g>
+ </defs>
+ <g fill="#917596">
+  <use xlink:href="#tower" x="15" y="104"/><use xlink:href="#tower" x="92" y="50"/><use xlink:href="#tower" x="185" y="114"/><use xlink:href="#tower" x="387" y="82"/><use xlink:href="#tower" x="473" y="41"/><use xlink:href="#tower" x="553" y="108"/>
+  <path fill="#fff0ca" d="M306 42h16l8 112h-32zM270 147h88l-14 21h-60zM289 168h50v44h-50z"/><path fill="#c27955" d="M297 38h34v7h-34zM314 36q-14-6 2-31 0 15 7 18t-9 13"/>
+  <path fill="#d29b88" d="M656 162q150-176 245-61 34-15 86 11 90-108 278 22v92H656Z"/>
+  <path fill="#fff0cf" d="M783 126h321v90H783zM914 71h60v65h-60z"/><path fill="url(#windows)" d="M803 140h282v40H803z"/><path fill="#443c59" d="M770 127l36-21h275l36 21zM891 104l53-23 53 23zM901 80l43-25 43 25zM913 58l31-18 31 18Z"/><path stroke="#564258" stroke-width="4" d="M944 45V18"/>
+  <use xlink:href="#tower" x="1301" y="82"/><use xlink:href="#tower" x="1390" y="106"/><use xlink:href="#tower" x="1680" y="92"/><use xlink:href="#tower" x="1780" y="62"/>
+  <path fill="#fff2d2" d="M1520 175h108v32h-108zM1538 113h72v64h-72zM1556 113l13-85h10l13 85z"/><path fill="#ba7147" d="M1566 32l8-23 8 23zM1549 102h50v10h-50zM1532 120h84v9h-84zM1531 166h86v9h-86z"/><circle cx="1574" cy="146" r="10" fill="#cd8852"/>
+ </g>
+ <path fill="#558468" d="M0 207q46-40 92 0t92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0v33H0z"/>
+ <use xlink:href="#block"/><use xlink:href="#block" x="640"/><use xlink:href="#block" x="1280"/>
+ <use xlink:href="#shop" x="447" y="130"/>
+ <use xlink:href="#house" x="1765" y="142"/><use xlink:href="#tree" x="1886" y="153"/>
+ <use xlink:href="#house" x="1117" y="142"/><use xlink:href="#tree" x="1235" y="160"/>
+ <g fill="white" font-size="18" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle">
+  <use xlink:href="#sign" x="240" y="144"/><text x="225" y="150">Jakarta</text>
+  <use xlink:href="#sign" x="854" y="144"/><text x="839" y="150">Bandung</text>
+  <use xlink:href="#sign" x="1484" y="144"/><text x="1469" y="150">Yogyakarta</text>
+ </g>
+</svg>

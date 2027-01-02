@@ -1,0 +1,193 @@
+---
+import FeaturedArt from './FeaturedArt.astro'
+import { stories, type Project } from '../data/work'
+import profile from '../data/profile.json'
+import Layers from '@lucide/astro/icons/layers'
+import Smartphone from '@lucide/astro/icons/smartphone'
+import Globe from '@lucide/astro/icons/globe'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const { title, period } = stories[project.slug]
+const job = profile.experience.find((item) => item.slug === project.slug)!
+const src = (name: string) => '/gallery/moladin/screens/' + name + '.webp'
+const allScreens = [
+  'auth_login',
+  'auth_register',
+  'agent_home',
+  'agent_loan',
+  'agent_onboarding',
+  'internal_home',
+  'internal_credit',
+  'mofi_home',
+  'mofi_simulation',
+]
+---
+
+<moladin-story>
+  <div class="ml-progress-track" aria-hidden="true">
+    <div class="ml-progress-fill">
+      <img class="ml-progress-car" src="/moladin-car.svg" alt="" width="50" height="20" />
+    </div>
+  </div>
+  <FeaturedArt project={project} detail />
+  <div class="prose ml-story">
+    <div class="ml-intro">
+      <span class="ml-eyebrow">Moladin</span>
+      <h1 id="detail-title">{title}</h1>
+      <p>
+        I built Android features for agents and internal teams at Moladin. I also served as
+        release manager for several Google Play releases.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Company</dt>
+          <dd>{job.company}</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>{job.role}</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd>{period}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <h2 class="ml-products">Product work</h2>
+    <section class="ml-row">
+      <div data-reveal>
+        <span class="ml-eyebrow">01 / Moladin Agent</span>
+        <h3>Helping agents work with dealers</h3>
+        <p>I led development of Dealer Onboarding, Car Wishlist and Refinancing.
+          Each covered a different task, from bringing a dealer onto the platform to
+          helping an existing customer refinance a vehicle.</p>
+        <p>I built the Android flows in Kotlin and XML, connected them to our APIs with
+          Retrofit and integrated MoEngage for push notifications.</p>
+      </div>
+      <div class="ml-agent-showcase" data-reveal>
+        <div class="ml-device">
+          <img
+            decoding="async"
+            loading="lazy"
+            src={src('agent_home')}
+            alt="Moladin Agen home dashboard and financing overview"
+          />
+        </div>
+        <div class="ml-device ml-secondary" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('agent_loan')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-row ml-internal">
+      <div data-reveal>
+        <span class="ml-eyebrow">02 / Internal App &amp; CRM</span>
+        <h3>One onboarding flow for multiple teams</h3>
+        <p>I built the Internal App’s authentication module from scratch and independently
+          delivered an onboarding flow that several product teams used.</p>
+        <p>My work also extended to the web, where I supported the CRM’s React micro frontends.</p>
+      </div>
+      <div class="ml-scene" data-reveal>
+        <div class="ml-plane">
+          <img class="ml-side-left" decoding="async" src={src('auth_login')} alt="" loading="lazy" />
+          <div class="ml-featured">
+            <img
+              decoding="async"
+              src={src('internal_home')}
+              alt="Moladin Internal dealer consultant dashboard"
+            />
+          </div>
+          <img class="ml-side-right" decoding="async" src={src('mofi_home')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-row">
+      <div data-reveal>
+        <span class="ml-eyebrow">03 / MOFI</span>
+        <h3>When a loan needs an exception</h3>
+        <p>I designed and built two financing workflows in OutSystems. The first covered Loan Deviation requests, the second Provision Reduction.</p>
+        <p>I worked with backend engineers on the NestJS and TypeScript APIs behind those flows.</p>
+      </div>
+      <div class="ml-pair-art" data-reveal>
+        <div class="ml-device">
+          <img
+            decoding="async"
+            src={src('mofi_simulation')}
+            alt="MOFI Internal loan simulation and package selector"
+            loading="lazy"
+          />
+        </div>
+        <div class="ml-device">
+          <img
+            decoding="async"
+            src={src('internal_credit')}
+            alt="Moladin Internal credit application detail"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Nine screens across three apps</h2>
+      <p>Sign-in, dealer onboarding, credit applications and loan simulations across
+        Moladin Agent, Internal and MOFI.</p>
+    </section>
+
+    <section class="ml-sticky-gallery" data-sticky-gallery aria-label="Moladin screen gallery">
+      <div class="ml-sticky-stage">
+        <div class="ml-marquee" data-reveal>
+          <div class="ml-track" data-parallax-track>
+            {allScreens.map((file) => (
+              <div class="ml-device">
+                <img decoding="async" src={src(file)} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {project.related && (
+      <section class="ml-related" data-reveal aria-label="Moladin related work">
+        <h2>Related products</h2>
+        <div>
+          {project.related.map((related) => (
+            <a href={related.url} target="_blank" rel="noreferrer">
+              <span class="ml-destination">
+                {related.category === 'web' ? <Globe size={16} /> : <Smartphone size={16} />}
+                {related.category === 'web' && related.url ? new URL(related.url).hostname : 'Google Play'}
+              </span>
+              <strong>{related.title}</strong>
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="ml-reflection" data-reveal>
+      <h3>Android releases</h3>
+      <div>
+        <p>When I was release manager, I reviewed changes from several teams in the same
+          build. I checked which features depended on each other and worked with QA and
+          the engineers involved to resolve issues before rollout.</p>
+        <p>I reviewed the remaining risks and managed the rollout on Google Play.</p>
+        <small>Product screenshots cropped from official Google Play Store releases.</small>
+        {project.url && (
+          <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+            Google Play <ArrowUpRight size={18} />
+          </a>
+        )}
+      </div>
+    </section>
+    <slot />
+  </div>
+</moladin-story>

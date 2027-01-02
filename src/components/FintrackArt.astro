@@ -1,0 +1,18 @@
+---
+interface Props {
+  cover?: boolean
+}
+const { cover = false } = Astro.props
+---
+
+<div class:list={['ft-visual', { 'ft-cover': cover }]} aria-hidden="true">
+  <div class="ft-phone ft-home">
+    <img src="/gallery/fintrack/home.webp" alt="" decoding="async" />
+  </div>
+  <div class="ft-phone ft-stats">
+    <img src="/gallery/fintrack/stats.webp" alt="" decoding="async" />
+    <div class="ft-chart">
+      <img src="/gallery/fintrack/stats.webp" alt="" decoding="async" />
+    </div>
+  </div>
+</div>

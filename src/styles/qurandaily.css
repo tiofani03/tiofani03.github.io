@@ -1,0 +1,485 @@
+/* Shared by the standalone story and its copy inside the project dialog. */
+.project-detail.qd-detail {
+  overflow: clip;
+  background: #f7f3ea;
+}
+qurandaily-story {
+  display: block;
+  --qd-emerald: #166534;
+  --qd-mint: #34d399;
+  --qd-gold: #b45309;
+  --qd-gold-bright: #fbbf24;
+  --qd-ink: #17212b;
+  --text: #5c5348;
+  --rule: #d9cebc;
+  --surface: #fffcf5;
+  --gutter: 5.7%;
+  --space: clamp(54px, 6.8cqw, 108px);
+  container: qd / inline-size;
+  color: var(--qd-ink);
+}
+.qd-progress-track {
+  position: sticky;
+  top: 0;
+  height: 3px;
+  margin-bottom: -3px;
+  display: flex;
+  align-items: flex-end;
+  z-index: 6;
+  overflow: visible;
+  pointer-events: none;
+  --read: 0;
+}
+.qd-progress-fill {
+  position: relative;
+  height: 3px;
+  width: calc(var(--read, 0) * 100%);
+  background: linear-gradient(90deg, #166534, #34d399 60%, #fbbf24);
+}
+.qd-hero {
+  position: relative;
+  aspect-ratio: 2.33;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 85%, #16653466, transparent 58%),
+    linear-gradient(130deg, #090e17, #0d1f1d 54%, #14432a);
+}
+.qd-aura {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(28px);
+  z-index: 0;
+  animation: qd-aura-breathe 7.5s ease-in-out infinite;
+}
+.qd-aura-core {
+  left: 50%;
+  top: 52%;
+  width: 46cqw;
+  height: 46cqw;
+  translate: -50% -50%;
+  background: radial-gradient(circle, #34d39944, #16653433 52%, transparent 74%);
+}
+.qd-arch-bg {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 32%;
+  height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.qd-arch-path {
+  stroke: #34d3993d;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  animation: qd-arch-draw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+.qd-arch-inner {
+  stroke: #fbbf2433;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation-delay: 0.45s;
+}
+.qd-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.qd-particles > span {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -10%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: qd-rise var(--dur, 6s) linear var(--d, 0s) infinite;
+}
+.qd-mote {
+  width: var(--s, 5px);
+  height: var(--s, 5px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ecfdf5, #6ee7b7 65%, transparent);
+  box-shadow: 0 0 10px #34d39988;
+}
+.qd-mote.is-gold {
+  background: radial-gradient(circle, #fffbeb, #fbbf24 68%, transparent);
+  box-shadow: 0 0 10px #f59e0b88;
+}
+.qd-device {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 702 / 1600;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #ffffff1a;
+  border-radius: 14% / 6.8%;
+  box-shadow:
+    0 2cqw 3cqw -1cqw #090e1752,
+    0 0.28cqw 0.6cqw #090e1726;
+  container-type: inline-size;
+}
+.qd-device img {
+  display: block;
+  width: 94%;
+  height: 96.5%;
+  margin: 3% auto;
+  border-radius: 11% / 5.4%;
+  object-fit: cover;
+  object-position: center top;
+}
+.qd-hero .qd-device {
+  position: absolute;
+  width: 18%;
+  top: 24%;
+  z-index: 3;
+  box-shadow: 0 2cqw 4cqw #04080f88;
+  animation: qd-phone-float 5.8s ease-in-out infinite;
+}
+.qd-hero .qd-hero-left {
+  left: 17%;
+  rotate: -6deg;
+  animation-delay: -1.6s;
+}
+.qd-hero .qd-hero-center {
+  left: 39%;
+  top: 12%;
+  width: 22%;
+  z-index: 4;
+}
+.qd-hero .qd-hero-right {
+  right: 17%;
+  rotate: 6deg;
+  animation-delay: -3.2s;
+}
+@keyframes qd-aura-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@keyframes qd-arch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes qd-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--drift, 14px), -42cqw, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+@keyframes qd-phone-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.8cqw;
+  }
+}
+
+.prose.qd-story {
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 0 var(--space);
+  color: inherit;
+}
+.qd-story :is(h1, h2, h3) {
+  text-transform: none;
+  color: inherit;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+  line-height: 1.09;
+}
+.qd-story :is(.qd-intro, .qd-row, .qd-stack, .qd-reflection, .next) {
+  margin-inline: var(--gutter);
+}
+.qd-intro {
+  padding-block: var(--space) clamp(75px, 11cqw, 174px);
+}
+.qd-eyebrow {
+  display: block;
+  color: var(--qd-emerald);
+  font-size: clamp(12px, 1.27cqw, 19px);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.qd-story h1 {
+  white-space: pre-line;
+  font-size: clamp(35px, 6.4cqw, 104px);
+  line-height: 1;
+  letter-spacing: -0.071em;
+  margin-block: 0.24em 0.42em;
+}
+.qd-story p {
+  margin: 0;
+  font-size: clamp(17px, 1.63cqw, 25px);
+  line-height: 1.58;
+  color: var(--text);
+  font-weight: 495;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+.qd-intro p {
+  font-size: clamp(19px, 2.12cqw, 34px);
+  max-width: 37em;
+  line-height: 1.42;
+}
+.qd-intro dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--rule);
+  padding-top: 2.25cqw;
+  margin: 3.7cqw 0 0;
+  gap: 1.6em;
+  font-size: clamp(15px, 1.57cqw, 25px);
+}
+.qd-intro dt {
+  color: var(--text);
+  font-size: 0.8em;
+  font-weight: 510;
+  margin-bottom: 0.34em;
+}
+.qd-intro dd {
+  margin: 0;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.qd-band {
+  text-align: center;
+  padding: clamp(50px, 7.6cqw, 114px) 6%;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.qd-band svg {
+  width: clamp(22px, 2.28cqw, 34px);
+  height: clamp(22px, 2.28cqw, 34px);
+  color: var(--qd-emerald);
+  margin-bottom: 0.85em;
+}
+.qd-band h2 {
+  font-size: clamp(26px, 4.1cqw, 64px);
+  max-width: 24em;
+  margin: 0 auto;
+}
+.qd-band p {
+  margin: 0.7em auto 0;
+  max-width: 40em;
+}
+.qd-band code,
+.qd-row code {
+  font-size: 0.86em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.35em;
+  background: #e8ddcb;
+  color: var(--qd-emerald);
+}
+.qd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 6.2cqw, 98px);
+  padding-block: var(--space);
+  align-items: center;
+}
+.qd-row h3 {
+  font-size: clamp(24px, 3.04cqw, 48px);
+  margin-block: 0.24em 0.56em;
+}
+.qd-row p + p {
+  margin-top: 1em;
+}
+.qd-pair-showcase,
+.qd-pair-art {
+  display: grid;
+  grid-template-columns: 1fr 0.74fr;
+  gap: clamp(14px, 2.2cqw, 34px);
+  align-items: center;
+}
+.qd-pair-showcase .qd-device,
+.qd-pair-art .qd-device {
+  width: 100%;
+}
+.qd-pair-showcase .qd-secondary,
+.qd-pair-art .qd-secondary {
+  transform: rotate(3.2deg);
+  opacity: 0.96;
+}
+.qd-scene {
+  position: relative;
+  aspect-ratio: 1.08;
+  perspective: 112cqw;
+  perspective-origin: 48% 50%;
+}
+.qd-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-12deg) rotateX(4deg);
+}
+.qd-plane > img {
+  position: absolute;
+  width: 34%;
+  height: auto;
+  top: 18%;
+  border-radius: 3cqw;
+  box-shadow: 0 1.4cqw 3cqw #17212b28;
+}
+.qd-side-left {
+  left: 4%;
+  transform: translateZ(-5cqw) rotateY(8deg);
+}
+.qd-side-right {
+  right: 4%;
+  transform: translateZ(-5cqw) rotateY(-8deg);
+}
+.qd-featured {
+  position: absolute;
+  left: 24%;
+  top: 6%;
+  width: 52%;
+  padding: 2%;
+  border-radius: 5cqw;
+  background: #0f172a;
+  box-shadow: 0 2.4cqw 4.8cqw #17212b36;
+  transform: translateZ(4cqw);
+}
+.qd-featured img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3.4cqw;
+}
+.qd-stack {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--space);
+}
+.qd-stack-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(24px, 3.2cqw, 48px);
+}
+.qd-stack-head h3 {
+  font-size: clamp(26px, 3.5cqw, 52px);
+  margin-top: 0.2em;
+}
+.qd-stack-head svg {
+  width: clamp(24px, 2.4cqw, 34px);
+  height: clamp(24px, 2.4cqw, 34px);
+  color: var(--qd-emerald);
+}
+.prose.qd-story .qd-stack ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2cqw, 30px) clamp(24px, 4.4cqw, 64px);
+}
+.prose.qd-story .qd-stack li {
+  background: none;
+  border-radius: 0;
+  padding: 0 0 clamp(14px, 1.5cqw, 22px);
+  border-bottom: 1px solid var(--rule);
+}
+.qd-stack strong {
+  display: block;
+  font-size: clamp(16px, 1.65cqw, 24px);
+  font-weight: 640;
+  letter-spacing: -0.028em;
+  margin-bottom: 0.24em;
+  color: var(--qd-ink);
+}
+.qd-marquee {
+  padding-block: var(--space);
+  overflow: hidden;
+}
+.qd-track {
+  display: flex;
+  gap: clamp(16px, 2.4cqw, 34px);
+  width: max-content;
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+.qd-marquee .qd-device {
+  width: clamp(180px, 20cqw, 300px);
+  flex-shrink: 0;
+}
+.qd-reflection {
+  display: grid;
+  grid-template-columns: 0.42fr 1fr;
+  gap: clamp(20px, 5cqw, 72px);
+  padding-block: var(--space);
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.qd-reflection h3 {
+  font-size: clamp(26px, 3.2cqw, 50px);
+}
+.qd-reflection .pill {
+  margin-top: 1.8em;
+}
+@media (max-width: 760px) {
+  .qd-hero {
+    aspect-ratio: 1.55;
+  }
+  .qd-hero .qd-device {
+    width: 24%;
+    top: 22%;
+  }
+  .qd-hero .qd-hero-left {
+    left: 10%;
+  }
+  .qd-hero .qd-hero-center {
+    left: 35.5%;
+    width: 29%;
+    top: 12%;
+  }
+  .qd-hero .qd-hero-right {
+    right: 10%;
+  }
+  .qd-intro dl,
+  .qd-row,
+  .prose.qd-story .qd-stack ul,
+  .qd-reflection {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qd-aura,
+  .qd-particles > span,
+  .qd-hero .qd-device {
+    animation: none !important;
+  }
+  .qd-arch-path {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .qd-particles {
+    display: none;
+  }
+  .qd-track {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,252 @@
+---
+import type { Project } from '../data/work'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => '/gallery/pokedata/screens/' + name + '.webp'
+const dexScreens = [
+  { file: 'splash', label: '01', title: '#001 · Splash', desc: 'Pokéball launch splash & Lottie entry' },
+  { file: 'login', label: '02', title: '#002 · Login', desc: 'Material 3 authentication flow' },
+  { file: 'register', label: '03', title: '#003 · Register', desc: 'Localized EN/ID account creation' },
+  { file: 'home', label: '04', title: '#004 · Home Feed', desc: 'Paging 3 search & Pokémon discovery' },
+  { file: 'detail', label: '05', title: '#005 · Detail', desc: 'Stats, abilities, lore & Lottie motion' },
+]
+const stack = [
+  ['Jetpack Compose', 'Material 3 reactive UI & dynamic theming'],
+  ['Voyager Navigation', 'Screen-based multi-module navigation'],
+  ['MVI + Redux State', 'Unidirectional state & side-effect handling'],
+  ['Retrofit & PokeAPI', 'Real-time Pokémon data & detail fetching'],
+  ['Paging 3', 'Smooth paginated Pokémon discovery feeds'],
+  ['Room & DataStore', 'Offline caching & theme/language preferences'],
+  ['Koin DI', 'Lightweight Kotlin dependency injection'],
+  ['Lottie & JSON i18n', 'Fluid animations & EN/ID localization'],
+]
+---
+
+<poke-story>
+  <div class="pk-progress-track" aria-hidden="true">
+    <div class="pk-progress-fill"></div>
+  </div>
+  <div class="pk-hero" aria-hidden="true">
+    <div class="pk-dex-lights">
+      <span class="pk-dex-lens"></span>
+      <i class="pk-led-red"></i>
+      <i class="pk-led-yellow"></i>
+      <i class="pk-led-green"></i>
+    </div>
+    <div class="pk-ball-bg"></div>
+    <div class="pk-runner" aria-hidden="true">
+      <div class="pk-pika-lottie" data-lottie="/gallery/pokedata/pika_run.json"></div>
+    </div>
+    <div class="pk-device pk-hero-left">
+      <img decoding="async" src={src('splash')} alt="" />
+    </div>
+    <div class="pk-device pk-hero-center">
+      <img decoding="async" src={src('home')} alt="" />
+    </div>
+    <div class="pk-device pk-hero-right">
+      <img decoding="async" src={src('detail')} alt="" />
+    </div>
+  </div>
+  <div class="prose pk-story">
+    <div class="pk-intro">
+      <span class="pk-eyebrow">#025 · Personal Project · {project.title}</span>
+      <h1 id="detail-title">A modern Pokédex built{'\n'}with Compose and MVI</h1>
+      <p>
+        PokeData is an Android app for exploring Pokémon data from PokeAPI—built to showcase reactive
+        Jetpack Compose UI, Redux-style MVI state management, dynamic theming and bilingual support.
+      </p>
+      <div class="pk-types" aria-label="Core traits">
+        <span class="pk-type pk-type-electric">⚡ Electric · Compose</span>
+        <span class="pk-type pk-type-fire">🔥 Fire · MVI Redux</span>
+        <span class="pk-type pk-type-water">💧 Water · PokeAPI</span>
+      </div>
+      <dl data-reveal>
+        <div>
+          <dt>Platform</dt>
+          <dd>Android · Jetpack Compose</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>MVI + Redux-style State</dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>PokeAPI · Paging 3 · Room</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="pk-band" data-reveal>
+      <Sparkles aria-hidden="true" />
+      <h2>Reactive UI, predictable state and smooth motion</h2>
+      <p>
+        Built around unidirectional data flow, Compose Material 3, Lottie animations and DataStore
+        preferences for instant theme and language switching.
+      </p>
+    </section>
+
+    <section class="pk-row">
+      <div data-reveal>
+        <span class="pk-eyebrow">01 / Discovery &amp; Paging 3</span>
+        <h3>Exploring Pokémon with Compose and PokeAPI</h3>
+        <p>
+          Users can search Pokémon by name, browse paginated lists powered by Paging 3 and Retrofit, and
+          open rich detail views with abilities, descriptions and Lottie animations.
+        </p>
+        <p>
+          Room caches local data alongside real-time PokeAPI responses so scrolling stays responsive
+          without waiting on every tap.
+        </p>
+      </div>
+      <div class="pk-pair-showcase" data-reveal>
+        <div class="pk-device">
+          <img decoding="async" loading="lazy" src={src('home')} alt="PokeData home search and feed" />
+        </div>
+        <div class="pk-device pk-secondary" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('detail')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-row pk-arch">
+      <div data-reveal>
+        <span class="pk-eyebrow">02 / MVI Architecture &amp; Voyager</span>
+        <h3>Predictable Redux-style state management</h3>
+        <p>
+          Every screen follows MVI with a single immutable state stream and explicit user intents,
+          wired together cleanly with Koin dependency injection and Voyager screen navigation.
+        </p>
+        <p>
+          Keeping side effects isolated makes loading, empty and error states easy to reason about and
+          test across onboarding, auth and discovery flows.
+        </p>
+      </div>
+      <div class="pk-scene" data-reveal>
+        <div class="pk-plane">
+          <img class="pk-side-left" decoding="async" src={src('splash')} alt="" loading="lazy" />
+          <div class="pk-featured">
+            <img decoding="async" src={src('login')} alt="PokeData login screen" />
+          </div>
+          <img class="pk-side-right" decoding="async" src={src('register')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-row">
+      <div data-reveal>
+        <span class="pk-eyebrow">03 / Themes &amp; Localization</span>
+        <h3>Light, dark and bilingual out of the box</h3>
+        <p>
+          Users can switch between Light, Dark and System themes at any time—persisted via DataStore
+          and applied immediately across Material 3 surfaces.
+        </p>
+        <p>
+          A lightweight JSON localization system (<code>strings_en.json</code> and{' '}
+          <code>strings_id.json</code>) lets the entire app switch between English and Bahasa Indonesia
+          seamlessly.
+        </p>
+      </div>
+      <div class="pk-pair-art" data-reveal>
+        <div class="pk-device">
+          <img
+            decoding="async"
+            src={src('register')}
+            alt="PokeData localized registration screen"
+            loading="lazy"
+          />
+        </div>
+        <div class="pk-device">
+          <img
+            decoding="async"
+            src={src('detail')}
+            alt="PokeData Pokémon detail screen"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-stack" data-reveal aria-label="Tech stack">
+      <div class="pk-stack-head">
+        <div>
+          <span class="pk-eyebrow">Architecture &amp; Libraries</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="pk-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the app</h2>
+      <p>All five screens from splash and onboarding to discovery and detail.</p>
+    </section>
+
+    <section class="pk-marquee" data-reveal aria-label="PokeData screen gallery">
+      <div class="pk-track" data-parallax-track>
+        {dexScreens.map((item) => (
+          <div class="pk-card-item">
+            <div class="pk-card-face">
+              <div class="pk-card-head">
+                <span>{item.title}</span>
+                <b>⚡</b>
+              </div>
+              <div class="pk-card-art">
+                <img decoding="async" src={src(item.file)} alt={`PokeData ${item.title} screen`} loading="lazy" />
+              </div>
+              <div class="pk-card-foot">
+                <span>{item.desc}</span>
+                <i>★</i>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="pk-reflection" data-reveal>
+      <h3>Why I built it</h3>
+      <div>
+        <p>
+          PokeData was my playground for pairing Jetpack Compose with a strict Redux-style MVI
+          architecture, custom JSON localization and dynamic theming.
+        </p>
+        <p>
+          The full source code and APK are available on GitHub if you want to explore the modules or
+          run it on an Android device.
+        </p>
+        <div class="pk-actions">
+          {project.url && (
+            <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+              View on GitHub <ArrowUpRight size={18} />
+            </a>
+          )}
+          <a
+            class="pill pk-apk"
+            href="https://drive.google.com/file/d/14ecRboXzgKmclk_0Nqq2IanAAsdUjJqq/view?usp=drive_link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download APK <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+    <slot />
+  </div>
+</poke-story>

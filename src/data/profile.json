@@ -1,0 +1,76 @@
+{
+  "name": "Tio Fani",
+  "role": "Software Engineer",
+  "location": "Indonesia",
+  "careerStart": "2021-09-20",
+  "email": "tiofani03@gmail.com",
+  "resume": "https://drive.google.com/drive/folders/1UNQ5n786dvmP8DOGBrghBtPcffaplz1K",
+  "github": "https://github.com/tiofani03",
+  "linkedin": "https://linkedin.com/in/tiofani03",
+  "experience": [
+    {
+      "period": "2025 — Current",
+      "role": "Android Application Developer",
+      "company": "PT Global Loyalty Indonesia · Alfagift",
+      "description": "I rebuilt login and registration in Jetpack Compose and worked on cross-platform calls and real-time chat.",
+      "slug": "alfagift",
+      "label": "Alfagift"
+    },
+    {
+      "period": "2024 — 2025",
+      "role": "Software Engineer · Android",
+      "company": "PT Diksha Teknologi · Bank Mandiri",
+      "description": "I initiated the move from Xamarin to native Kotlin for Livin’ Merchant at Bank Mandiri.",
+      "slug": "livin-merchant",
+      "label": "Bank Mandiri"
+    },
+    {
+      "period": "2022 — 2024",
+      "role": "Software Engineer · Android & Fullstack",
+      "company": "PT Moladin Digital Indonesia",
+      "description": "I shipped Android features, supported fullstack CRM and backend workflows, and took on release management across several releases.",
+      "slug": "moladin",
+      "label": "Moladin"
+    },
+    {
+      "period": "2021 — 2022",
+      "role": "Android Developer",
+      "company": "PT Lekasehat Indonesia",
+      "description": "I built features across the patient, doctor and pharmacy apps, including teleconsultation and prescription scanning.",
+      "slug": "lekasehat",
+      "label": "Lekasehat"
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Menjadi Android Developer Expert",
+      "issuer": "Dicoding Indonesia",
+      "year": "2022",
+      "url": "https://www.dicoding.com/certificates/53XEW5LJKXRN"
+    },
+    {
+      "title": "Belajar Pengembangan Aplikasi Android Intermediate",
+      "issuer": "Dicoding Indonesia",
+      "year": "2022",
+      "url": "https://www.dicoding.com/certificates/07Z6RJWYMPQR"
+    },
+    {
+      "title": "Memulai Pemrograman dengan Kotlin",
+      "issuer": "Dicoding Indonesia",
+      "year": "2021",
+      "url": "https://www.dicoding.com/certificates/ERZR5WWVQPYV"
+    },
+    {
+      "title": "SOLID Programming Principle",
+      "issuer": "Dicoding Indonesia",
+      "year": "2021",
+      "url": "https://www.dicoding.com/certificates/07Z6543QWXQR"
+    },
+    {
+      "title": "Belajar Membuat Aplikasi Flutter untuk Pemula",
+      "issuer": "Dicoding Indonesia",
+      "year": "2021",
+      "url": "https://www.dicoding.com/certificates/MRZMKYNVKPYQ"
+    }
+  ]
+}

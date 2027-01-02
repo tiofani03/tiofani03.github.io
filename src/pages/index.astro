@@ -1,0 +1,154 @@
+---
+import Layout from '../components/Layout.astro'
+import FeaturedArt from '../components/FeaturedArt.astro'
+import { featured, pathFor, isCase } from '../data/work'
+import profile from '../data/profile.json'
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import ArrowUp from '@lucide/astro/icons/arrow-up'
+import Plus from '@lucide/astro/icons/plus'
+import Copy from '@lucide/astro/icons/copy'
+
+const captions: Record<string, string> = {
+  'livin-merchant': 'Migrating from Xamarin to native Kotlin',
+  moladin: 'Dealer onboarding and refinancing on Android',
+}
+---
+
+<Layout home>
+  <div class="shell">
+    <section id="intro" aria-label="Introduction">
+      <h1 aria-label={profile.name}>
+        {[...profile.name].map((c) => (
+          <span aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>
+        ))}
+      </h1>
+      <div class="bio">
+        <p>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M8 5V3h8v2h4q3 0 3 3v11q0 2-2 2H3q-2 0-2-2V8q0-3 3-3zm2 0h4V4h-4z"
+            />
+          </svg>
+          <span>{profile.role}</span>
+        </p>
+        <p>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M12 1a9 9 0 0 0-9 9q0 5 9 13 9-8 9-13a9 9 0 0 0-9-9m0 5a3.5 3.5 0 1 0 .01 7 3.5 3.5 0 0 0-.01-7"
+            />
+          </svg>
+          Based in <span>{profile.location}</span>
+        </p>
+      </div>
+    </section>
+    <section id="work" aria-label="Selected work">
+      {featured.map((p) => (
+        <a class={'card ' + p.slug} href={pathFor(p)} data-project aria-label={'Open ' + p.title}>
+          <FeaturedArt project={p} />
+          <div class="caption">
+            <div>
+              <h2>{p.title}</h2>
+              <span class="tag">{p.type}</span>
+            </div>
+            <p>{captions[p.slug] ?? p.description}</p>
+          </div>
+          <span class="action">
+            <span>{isCase(p) ? 'Case study' : 'View project'}</span>
+            <ArrowRight size={18} />
+          </span>
+        </a>
+      ))}
+    </section>
+    <div class="all">
+      <a class="pill" href="/work/">
+        View all projects <ArrowRight size={19} />
+      </a>
+    </div>
+    <section id="about" aria-label="About Tio">
+      <div class="portrait">
+        <img
+          src="/developer.webp"
+          loading="lazy"
+          width="1000"
+          height="1000"
+          alt="An illustration of a developer testing an app on his phone with a laptop on his lap"
+        />
+      </div>
+      <div class="about-copy">
+        <h2>
+          I’m Tio, a software engineer based in Indonesia. I build Android apps for everyday tasks, from
+          buying groceries to running a small business.
+        </h2>
+
+        <div id="experience">
+          <h3>Experience</h3>
+          {profile.experience.map((e) => (
+            <details>
+              <summary>
+                <strong>{e.label}</strong>
+                <small>{e.period.replace('Current', 'present')}</small>
+                <Plus size={18} />
+              </summary>
+              <div>
+                <b>{e.role}</b>
+                <p>{e.company}</p>
+                <p>{e.description}</p>
+                <a data-project href={'/work/' + e.slug + '/'}>
+                  Read about the work <ArrowRight size={16} />
+                </a>
+              </div>
+            </details>
+          ))}
+        </div>
+        <details id="credentials">
+          <summary>
+            <strong>Certifications</strong>
+            <Plus size={18} />
+          </summary>
+          <div>
+            {profile.certificates.map((c) => (
+              <a href={c.url}>
+                {c.title} <ArrowUpRight size={16} />
+              </a>
+            ))}
+          </div>
+        </details>
+        <p class="tools">Kotlin · Jetpack Compose · Kotlin Multiplatform · WebRTC · MQTT</p>
+        <a class="pill" href={profile.resume}>
+          View résumé <ArrowUpRight size={18} />
+        </a>
+      </div>
+    </section>
+  </div>
+  <footer id="contact">
+    <div class="shell">
+      <div>
+        <h2>Let’s talk</h2>
+        <a class="email" href={'mailto:' + profile.email}>
+          {profile.email}
+        </a>
+        <div class="links">
+          <button hidden id="copy" data-email={profile.email}>
+            <Copy size={17} />
+            <span aria-live="polite">Copy email</span>
+          </button>
+          <a href={profile.linkedin}>
+            LinkedIn <ArrowUpRight size={17} />
+          </a>
+          <a href={profile.github}>
+            GitHub <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </div>
+      <div class="foot">
+        <span>© {new Date().getFullYear()} Tio Fani</span>
+        <a href="#top">
+          Back to top <ArrowUp size={17} />
+        </a>
+      </div>
+    </div>
+  </footer>
+</Layout>

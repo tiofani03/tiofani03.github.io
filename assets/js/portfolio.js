@@ -116,12 +116,10 @@
           <article
             class="project-card ${project.featured ? "project-featured" : ""} reveal"
             data-category="${escapeHtml(project.category)}">
-            <a
+            <${project.url ? "a" : "div"}
               class="project-visual project-${escapeHtml(project.accent)}"
-              href="${escapeHtml(project.url)}"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="View ${escapeHtml(project.title)}">
+              ${project.url ? `href="${escapeHtml(project.url)}" target="_blank" rel="noreferrer"
+              aria-label="View ${escapeHtml(project.title)}"` : ""}>
               <div class="project-visual-grid" aria-hidden="true"></div>
               <div class="project-visual-copy">
                 <span>${escapeHtml(project.visual.eyebrow)}</span>
@@ -151,8 +149,8 @@
                   <div><i></i><i></i></div>
                 </div>
               </div>`}
-              <span class="project-arrow">${arrowIcon}</span>
-            </a>
+              ${project.url ? `<span class="project-arrow">${arrowIcon}</span>` : ""}
+            </${project.url ? "a" : "div"}>
             <div class="project-meta">
               <div>
                 <span class="project-number">${padNumber(index)}</span>

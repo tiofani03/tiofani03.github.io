@@ -1,0 +1,221 @@
+---
+import type { Project } from '../data/work'
+import FeaturedArt from './FeaturedArt.astro'
+import FintrackArt from './FintrackArt.astro'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const slug = project.slug
+const featured = ['alfagift', 'moladin', 'livin-merchant', 'lekasehat']
+---
+
+{featured.includes(slug) ? (
+  <FeaturedArt project={project} gallery />
+) : slug === 'fintrack' ? (
+  <FintrackArt cover />
+) : slug === 'inovasi-desa' ? (
+  <div class="poster inovasi-desa">
+    <img
+      class="poster-screen-b"
+      src="/gallery/inovasi-desa/screens/detail.webp"
+      alt=""
+      decoding="async"
+    />
+    <img class="poster-screen-a" src="/gallery/inovasi-desa/screens/home.webp" alt="" decoding="async" />
+  </div>
+) : project.art ? (
+  <div class={'poster legacy-cover ' + slug}>
+    <img src={project.art} alt="" decoding="async" />
+  </div>
+) : (
+  <div class={'poster ' + slug}>
+    {slug === 'pokedata' && (
+      <>
+        <span class="poster-dex-leds" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <img
+          class="poster-screen-b"
+          src="/gallery/pokedata/screens/detail.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img
+          class="poster-screen-a"
+          src="/gallery/pokedata/screens/home.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img class="poster-ball" src="/pokeball.svg" alt="" draggable="false" decoding="async" />
+      </>
+    )}
+    {slug === 'nontonterus' && (
+      <>
+        <img
+          class="poster-screen-b"
+          src="/gallery/nontonterus/screens/detail.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img
+          class="poster-screen-a"
+          src="/gallery/nontonterus/screens/home.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+      </>
+    )}
+    {slug === 'vainglory-app' && (
+      <>
+        <img
+          class="poster-vg-hero"
+          src="/gallery/vainglory/hero_kraken.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <span class="poster-vg-aura" aria-hidden="true"></span>
+        <svg class="poster-crystal" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L24 11L14 26L4 11L14 2Z" fill="#C084FC" stroke="#F3E8FF" stroke-width="1.4" />
+          <path d="M14 2L19 11L14 26L9 11L14 2Z" fill="#E9D5FF" fill-opacity="0.5" />
+        </svg>
+      </>
+    )}
+    {slug === 'railin' && (
+      <>
+        <img
+          class="poster-rl-hero"
+          src="/gallery/railin/cc201-jawa.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <span class="poster-rl-glow" aria-hidden="true"></span>
+        <img
+          class="poster-rl-badge"
+          src="/gallery/railin/favicon.svg"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+      </>
+    )}
+    {slug === 'safekamu' && (
+      <>
+        <img
+          class="poster-screen-b"
+          src="/gallery/safekamu/screens/profile.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img
+          class="poster-screen-a"
+          src="/gallery/safekamu/screens/checklist.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <svg class="poster-sk-shield" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path
+            d="M14 2L24 6V13.5C24 19.6 19.7 24.8 14 26.5C8.3 24.8 4 19.6 4 13.5V6L14 2Z"
+            fill="#004B87"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+          />
+          <path d="M15.2 7.5L10.5 14.5H14L12.8 20.5L17.5 13.5H14L15.2 7.5Z" fill="#FACC15" />
+        </svg>
+      </>
+    )}
+    {slug === 'sidoremi' && (
+      <>
+        <img
+          class="poster-screen-b"
+          src="/gallery/sidoremi/screens/role_setup.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img
+          class="poster-screen-a"
+          src="/gallery/sidoremi/screens/onboarding.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img
+          class="poster-sd-mascot"
+          src="/gallery/sidoremi/mascot.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+      </>
+    )}
+    {slug === 'qurandaily' && (
+      <>
+        <img
+          class="poster-screen-b"
+          src="/gallery/qurandaily/screens/ibadah.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <img
+          class="poster-screen-a"
+          src="/gallery/qurandaily/screens/welcome.webp"
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
+        <svg class="poster-qd-star" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect
+            x="5.5"
+            y="5.5"
+            width="17"
+            height="17"
+            rx="1.5"
+            fill="#14532D"
+            stroke="#FBBF24"
+            stroke-width="1.5"
+          />
+          <rect
+            x="5.5"
+            y="5.5"
+            width="17"
+            height="17"
+            rx="1.5"
+            transform="rotate(45 14 14)"
+            fill="#166534"
+            fill-opacity="0.88"
+            stroke="#6EE7B7"
+            stroke-width="1.4"
+          />
+          <circle cx="14" cy="14" r="3.4" fill="#FBBF24" />
+        </svg>
+      </>
+    )}
+    {slug === 'localflow' && (
+      <div class="poster-lf-lockup" aria-hidden="true">
+        <span class="poster-lf-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" />
+            <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" />
+            <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" />
+            <circle cx="12" cy="12" r="10" />
+          </svg>
+        </span>
+        <strong class="poster-lf-word">Locaflow</strong>
+        <span class="poster-lf-sub">EN · ID · JA · OTA</span>
+      </div>
+    )}
+  </div>
+)}

@@ -1,0 +1,402 @@
+---
+import type { Project } from '../data/work'
+import Globe from '@lucide/astro/icons/globe'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import GitBranch from '@lucide/astro/icons/git-branch'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const simStates = [
+  {
+    id: 'v14',
+    label: 'v1.4 Default',
+    badge: 'v1.4 · Cached',
+    live: false,
+    locale: 'EN',
+    title: 'Welcome back',
+    titleChanged: false,
+    cta: 'Explore Catalog',
+    ctaChanged: false,
+    promo: 'Curated Picks',
+    promoSub: 'New arrivals ready',
+  },
+  {
+    id: 'v15',
+    label: 'v1.5 Campaign',
+    badge: 'v1.5 · Live OTA',
+    live: true,
+    locale: 'EN',
+    title: 'Welcome back',
+    titleChanged: false,
+    cta: 'Ramadan Flash Sale',
+    ctaChanged: true,
+    promo: 'Limited Offer',
+    promoSub: 'Up to 40% off today',
+  },
+  {
+    id: 'v1.5-id',
+    label: 'v1.5 Bahasa ID',
+    badge: 'v1.5 · Live OTA',
+    live: true,
+    locale: 'ID',
+    title: 'Selamat datang',
+    titleChanged: true,
+    cta: 'Promo Ramadan',
+    ctaChanged: true,
+    promo: 'Penawaran Spesial',
+    promoSub: 'Diskon hingga 40%',
+  },
+]
+const terminalRows = [
+  ['home.title', 'Home', 'Beranda', 'ホーム'],
+  ['login.button', 'Sign in', 'Masuk', 'ログイン'],
+  ['profile.empty', 'No profile data', 'Data profil kosong', 'プロフィールなし'],
+]
+const stack = [
+  [
+    'Next.js 16 & React 19',
+    'App Router dashboard, public mobile delivery APIs, and Fumadocs MDX portal',
+  ],
+  [
+    'Prisma & PostgreSQL',
+    'Relational schema for projects, environments, keys, and immutable versions',
+  ],
+  [
+    'OpenAI & GitHub Sync',
+    'Single/bulk AI translation, docs chat, and Octokit repository sync',
+  ],
+  [
+    'Android SDK (Kotlin)',
+    'OTA sync, memory + disk offline cache, reactive Jetpack Compose & XML support',
+  ],
+  [
+    'iOS SDK (Swift & SPM)',
+    'Swift actor / Sendable thread safety, NSCache, SwiftUI & UIKit support',
+  ],
+  [
+    'NextAuth & Webhooks',
+    'Credentials authentication, scoped API keys, and webhook delivery logs',
+  ],
+  [
+    'Import & Multi-Export',
+    'Dry-run JSON/CSV import and export to Android XML, iOS .strings, and JSON',
+  ],
+  [
+    'Docker & Cloud Run',
+    'Containerized self-hostable deployment with OpenAPI specification',
+  ],
+]
+---
+
+<localflow-story>
+  <div class="lf-progress-track" aria-hidden="true">
+    <div class="lf-progress-fill"></div>
+  </div>
+
+  <div class="lf-hero" aria-hidden="true">
+    <div class="lf-aura-core"></div>
+
+    <div
+      class="lf-chip-drift lf-chip-1"
+      style="--drift-x: -10px; --drift-y: 12px; --drift-r: 2deg; --drift-duration: 8.8s;"
+    >
+      id-ID
+    </div>
+    <div
+      class="lf-chip-drift lf-chip-2"
+      style="--drift-x: 10px; --drift-y: 14px; --drift-r: 1deg; --drift-duration: 9.4s;"
+    >
+      ja-JP
+    </div>
+    <div
+      class="lf-chip-drift lf-chip-3"
+      style="--drift-x: 12px; --drift-y: -12px; --drift-r: -2deg; --drift-duration: 7.5s;"
+    >
+      en-US
+    </div>
+
+    <div class="lf-hero-inner">
+      <div class="lf-hero-header">
+        <div class="lf-hero-title">Locaflow</div>
+        <p class="lf-hero-sub">Over-the-air mobile localization for Android &amp; iOS</p>
+      </div>
+
+      <div class="lf-terminal-panel" data-hero-parallax data-speed="-16">
+        <div class="lf-scan-line"></div>
+        <div class="lf-term-head">
+          <div>
+            <div class="lf-term-kicker">Project</div>
+            <div class="lf-term-title">My Mobile App</div>
+          </div>
+          <span class="lf-term-status">Published</span>
+        </div>
+
+        <div class="lf-term-rows">
+          {terminalRows.map(([key, en, id, ja], index) => (
+            <div class="lf-term-row" style={`animation-delay: ${index * 900}ms;`}>
+              <span class="lf-term-key">{key}</span>
+              <span class="lf-term-val">{en}</span>
+              <span class="lf-term-val">{id}</span>
+              <span class="lf-term-val">{ja}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="lf-term-exports">
+          <div>JSON</div>
+          <div>strings.xml</div>
+          <div>.strings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose lf-story">
+    <div class="lf-intro">
+      <span class="lf-eyebrow">Personal Project · {project.title}</span>
+      <h1 id="detail-title">Ship copy updates without{'\n'}shipping another app build</h1>
+      <p>
+        Keep translations in one calm <strong>Next.js 16 + Prisma</strong> workspace, publish
+        reviewed versions, and let native <strong>Android (Kotlin)</strong> and{' '}
+        <strong>iOS (Swift)</strong> clients consume the same source of truth over the air.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Dashboard</dt>
+          <dd>Next.js 16 · React 19 · Prisma</dd>
+        </div>
+        <div>
+          <dt>Mobile SDKs</dt>
+          <dd>Android (Kotlin) · iOS (Swift)</dd>
+        </div>
+        <div>
+          <dt>Capabilities</dt>
+          <dd>OTA Sync · AI Translate · Rollback</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="lf-band" data-reveal>
+      <Globe aria-hidden="true" />
+      <h2>Ship copy changes in seconds, not release cycles</h2>
+      <p>
+        Draft and publish immutable translation versions, promote changes across environments, and
+        deliver instant updates to native mobile apps with reliable offline-first caching.
+      </p>
+    </section>
+
+    <section class="lf-ota-showcase" data-reveal>
+      <div class="lf-showcase-head">
+        <span class="lf-eyebrow">01 / Live OTA Sync</span>
+        <h3>Draft, publish, and sync across platforms</h3>
+        <p>
+          Switch versions or locales below to see how one published snapshot updates Android and iOS
+          clients instantly.
+        </p>
+      </div>
+
+      <div class="lf-segmented screen-switcher" role="tablist" aria-label="Locaflow OTA states">
+        {simStates.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-screen={s.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+
+      {simStates.map((s, i) => (
+        <div class="lf-ota-frame" data-panel={s.id} hidden={i !== 0}>
+          <div class="lf-ota-json">
+            <div class="lf-payload-top">
+              <span class="lf-payload-ep">GET /v1/localizations?lang={s.locale.toLowerCase()}</span>
+              <span class:list={['lf-payload-badge', { 'is-live': s.live }]}>{s.badge}</span>
+            </div>
+            <div class="lf-payload-json">
+              <div class:list={['lf-json-line', { 'is-changed': s.titleChanged }]}>
+                <span>"home.title":</span> <strong>"{s.title}"</strong>
+              </div>
+              <div class:list={['lf-json-line', { 'is-changed': s.ctaChanged }]}>
+                <span>"home.cta":</span> <strong>"{s.cta}"</strong>
+              </div>
+            </div>
+            <div class="lf-json-foot">
+              <span>Offline disk &amp; memory cache enabled</span>
+            </div>
+          </div>
+
+          <div class="lf-ota-preview">
+            {['Android · Compose', 'iOS · SwiftUI'].map((platform) => (
+              <div class="lf-app-card">
+                <div class="lf-app-top">
+                  <span>{platform}</span>
+                  <i>{s.locale}</i>
+                </div>
+                <div class="lf-app-greeting">{s.title}</div>
+                <div class="lf-app-banner">
+                  <small>{s.promo}</small>
+                  <strong>{s.promoSub}</strong>
+                </div>
+                <div class:list={['lf-app-cta', { 'is-live': s.live }]}>{s.cta}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="lf-row">
+      <div data-reveal>
+        <span class="lf-eyebrow">02 / Environments, Version Diff &amp; AI Translate</span>
+        <h3>Full release governance with AI bulk translation</h3>
+        <p>
+          Manage isolated environments (<code>dev</code>, <code>staging</code>, <code>prod</code>)
+          with environment cloning, side-by-side diffs, and one-click rollback to any immutable
+          version snapshot.
+        </p>
+        <p>
+          Built-in <strong>OpenAI bulk translation</strong>, <strong>GitHub Sync</strong> via
+          Octokit, webhook delivery logs, and dry-run JSON/CSV import plus Android XML / iOS{' '}
+          <code>.strings</code> export fit right into existing CI workflows.
+        </p>
+      </div>
+
+      <div class="lf-dash-card" data-reveal>
+        <div class="lf-dash-top">
+          <span class="lf-dash-title"><GitBranch size={15} /> Staging → Production Diff</span>
+          <span class="lf-ai-pill"><Sparkles size={12} /> AI Bulk Translate</span>
+        </div>
+        <div class="lf-diff-badges">
+          <span class="is-add">+2 added</span>
+          <span class="is-mod">~4 modified</span>
+        </div>
+        <div class="lf-diff-rows">
+          <div class="lf-diff-row">
+            <code>home.cta</code>
+            <span class="lf-old">Explore Catalog</span>
+            <span class="lf-new">Ramadan Flash Sale</span>
+          </div>
+          <div class="lf-diff-row">
+            <code>banner.promo</code>
+            <span class="lf-old">—</span>
+            <span class="lf-new">Gratis Ongkir Hari Ini</span>
+          </div>
+        </div>
+        <div class="lf-dash-actions">
+          <span class="lf-btn-ghost">Restore v1.4</span>
+          <span class="lf-btn-primary">Publish v1.5</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lf-row lf-row-reverse">
+      <div class="lf-code-pair" data-reveal>
+        <div class="lf-code-card">
+          <div class="lf-code-head">
+            <strong>Android · Kotlin</strong>
+            <span>Compose &amp; XML</span>
+          </div>
+          <pre><code>{`Localflow.initialize(
+  context = this,
+  config = LocalflowConfig.Builder(
+    apiKey = "YOUR_API_KEY",
+    baseUrl = "https://..."
+  ).build()
+)
+
+val cta = Localflow.getString("home.cta")`}</code></pre>
+        </div>
+
+        <div class="lf-code-card">
+          <div class="lf-code-head">
+            <strong>iOS · Swift</strong>
+            <span>SwiftUI &amp; SPM</span>
+          </div>
+          <pre><code>{`LocalflowProvider {
+  VStack {
+    LocalflowHtmlText("home.title")
+    Text(i18n.string("home.cta"))
+  }
+}`}</code></pre>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <span class="lf-eyebrow">03 / Native Android &amp; iOS SDKs</span>
+        <h3>Idiomatic SDKs built for Kotlin and Swift</h3>
+        <p>
+          <strong>localflow-android</strong> provides reactive state for Jetpack Compose and XML
+          Views, layered memory + disk caching, and background polling.
+        </p>
+        <p>
+          <strong>localflow-ios</strong> is built with Swift <code>actor</code> and{' '}
+          <code>Sendable</code> concurrency, <code>NSCache</code> + bundle JSON fallback, and
+          SwiftUI helpers (<code>LocalflowProvider</code>, <code>LocalflowHtmlText</code>) via SPM.
+        </p>
+      </div>
+    </section>
+
+    <section class="lf-stack" data-reveal aria-label="Tech stack">
+      <div class="lf-stack-head">
+        <div>
+          <span class="lf-eyebrow">Full-Stack &amp; Mobile SDKs</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lf-reflection" data-reveal>
+      <h3>Key takeaway</h3>
+      <div>
+        <p>
+          Building Locaflow end-to-end connected web platform engineering with native mobile SDK
+          ergonomics—designing a calm, misty-sage developer dashboard, immutable versioning APIs, and
+          idiomatic Kotlin and Swift clients under one cohesive system.
+        </p>
+        <div class="lf-actions">
+          <a
+            class="pill"
+            href="https://github.com/tiofani03/localflow-android"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Android SDK <ArrowUpRight size={18} />
+          </a>
+          <a
+            class="pill"
+            href="https://github.com/tiofani03/localflow-ios"
+            target="_blank"
+            rel="noreferrer"
+          >
+            iOS SDK <ArrowUpRight size={18} />
+          </a>
+          <a
+            class="pill"
+            href="https://www.linkedin.com/feed/update/urn:li:activity:7466519715147075584/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Demo Video <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+    <slot />
+  </div>
+</localflow-story>

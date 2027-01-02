@@ -1,0 +1,213 @@
+---
+import Layout from '../../components/Layout.astro'
+import Art from '../../components/Art.astro'
+import { work, pathFor, isCase, stories } from '../../data/work'
+import ProjectNext from '../../components/ProjectNext.astro'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import ArrowLeft from '@lucide/astro/icons/arrow-left'
+import LekasehatCase from '../../components/LekasehatCase.astro'
+import LivinMerchantCase from '../../components/LivinMerchantCase.astro'
+import MoladinCase from '../../components/MoladinCase.astro'
+import PokeDataCase from '../../components/PokeDataCase.astro'
+import NontonTerusCase from '../../components/NontonTerusCase.astro'
+import VaingloryCase from '../../components/VaingloryCase.astro'
+import InovasiDesaCase from '../../components/InovasiDesaCase.astro'
+import AlfagiftCase from '../../components/AlfagiftCase.astro'
+import RailinCase from '../../components/RailinCase.astro'
+import SafeKamuCase from '../../components/SafeKamuCase.astro'
+import SidoremiCase from '../../components/SidoremiCase.astro'
+import FintrackCase from '../../components/FintrackCase.astro'
+import QuranDailyCase from '../../components/QuranDailyCase.astro'
+import LocalflowCase from '../../components/LocalflowCase.astro'
+
+export function getStaticPaths() {
+  const aliases: Record<string, string> = {
+    'lekasehat-dokter': 'lekasehat',
+    'lekasehat-apotek': 'lekasehat',
+    'moladin-internal': 'moladin',
+    'mofi-internal': 'moladin',
+    'mofi-finance-dashboard': 'moladin',
+    'afa-calculator': 'moladin',
+    'vainglory-backend': 'vainglory-app',
+    'nontonyuk': 'nontonterus',
+  }
+  const canonical = work.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: work[(i + 1) % work.length], alias: false },
+  }))
+  const legacy = Object.entries(aliases).map(([slug, canonicalSlug]) => ({
+    params: { slug },
+    props: { p: work.find((project) => project.slug === canonicalSlug)!, next: work[0], alias: true },
+  }))
+  return [...canonical, ...legacy]
+}
+const { p, next, alias = false } = Astro.props
+const story = stories[p.slug]
+---
+
+<Layout title={p.title} description={p.description} image={p.slug}>
+  <div class="shell standalone">
+    <a class="return" href="/work/">
+      <ArrowLeft size={18} /> All projects
+    </a>
+    <article
+      class:list={[
+        'project-detail',
+        {
+          'leka-detail': p.slug === 'lekasehat',
+          'livin-detail': p.slug === 'livin-merchant',
+          'moladin-detail': p.slug === 'moladin',
+          'poke-detail': p.slug === 'pokedata',
+          'nonton-detail': p.slug === 'nontonterus',
+          'vg-detail': p.slug === 'vainglory-app',
+          'id-detail': p.slug === 'inovasi-desa',
+          'ag-detail': p.slug === 'alfagift',
+          'rl-detail': p.slug === 'railin',
+          'sk-detail': p.slug === 'safekamu',
+          'sd-detail': p.slug === 'sidoremi',
+          'ft-detail': p.slug === 'fintrack',
+          'qd-detail': p.slug === 'qurandaily',
+          'lf-detail': p.slug === 'localflow',
+        },
+      ]}
+    >
+      {p.slug === 'alfagift' ? (
+        <AlfagiftCase project={p}>
+          <ProjectNext project={next} />
+        </AlfagiftCase>
+      ) : p.slug === 'lekasehat' ? (
+        <LekasehatCase project={p}>
+          <ProjectNext project={next} />
+        </LekasehatCase>
+      ) : p.slug === 'livin-merchant' ? (
+        <LivinMerchantCase project={p}>
+          <ProjectNext project={next} />
+        </LivinMerchantCase>
+      ) : p.slug === 'moladin' ? (
+        <MoladinCase project={p}>
+          <ProjectNext project={next} />
+        </MoladinCase>
+      ) : p.slug === 'pokedata' ? (
+        <PokeDataCase project={p}>
+          <ProjectNext project={next} />
+        </PokeDataCase>
+      ) : p.slug === 'nontonterus' ? (
+        <NontonTerusCase project={p}>
+          <ProjectNext project={next} />
+        </NontonTerusCase>
+      ) : p.slug === 'vainglory-app' ? (
+        <VaingloryCase project={p}>
+          <ProjectNext project={next} />
+        </VaingloryCase>
+      ) : p.slug === 'inovasi-desa' ? (
+        <InovasiDesaCase project={p}>
+          <ProjectNext project={next} />
+        </InovasiDesaCase>
+      ) : p.slug === 'railin' ? (
+        <RailinCase>
+          <ProjectNext project={next} />
+        </RailinCase>
+      ) : p.slug === 'safekamu' ? (
+        <SafeKamuCase project={p}>
+          <ProjectNext project={next} />
+        </SafeKamuCase>
+      ) : p.slug === 'sidoremi' ? (
+        <SidoremiCase project={p}>
+          <ProjectNext project={next} />
+        </SidoremiCase>
+      ) : p.slug === 'fintrack' ? (
+        <FintrackCase project={p}>
+          <ProjectNext project={next} />
+        </FintrackCase>
+      ) : p.slug === 'qurandaily' ? (
+        <QuranDailyCase project={p}>
+          <ProjectNext project={next} />
+        </QuranDailyCase>
+      ) : p.slug === 'localflow' ? (
+        <LocalflowCase project={p}>
+          <ProjectNext project={next} />
+        </LocalflowCase>
+      ) : (
+        <>
+          {(story || p.art) && <Art project={p} />}
+          <div class="prose">
+            <div class="kicker">
+              {isCase(p) ? 'Case study' : 'Project'} · {p.title}
+              {story && ' · ' + story.period}
+            </div>
+            <h1 id="detail-title">{story?.title ?? p.title}</h1>
+            <ul>
+              {p.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+            {alias && (
+              <p class="alias-note">
+                This project is part of the <a href={pathFor(p)}>{p.title}</a> work.
+              </p>
+            )}
+            {p.related && (
+              <section class="related-work" aria-label={`${p.title} related work`}>
+                <h2>Related work</h2>
+                <ul>
+                  {p.related.map((related) => (
+                    <li>
+                      <strong>{related.title}</strong>
+                      <p>{related.description}</p>
+                      <small>{related.tags.join(' · ')}</small>
+                      {related.url && (
+                        <a href={related.url} target="_blank" rel="noreferrer">
+                          Open {related.title} <ArrowUpRight size={16} />
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {story &&
+              story.sections.map(([title, copy], i) => (
+                <section>
+                  <h2>{title}</h2>
+                  <p>{copy}</p>
+                  {i === 0 &&
+                    isCase(p) &&
+                    (
+                      {
+                        alfagift: ['Enter details', 'Submit request', 'Continue or retry'],
+                        'livin-merchant': ['Feature', 'Shared interface', 'Implementation'],
+                        moladin: ['Feature work', 'Release review', 'Rollout'],
+                      } as Record<string, string[]>
+                    )[p.slug] && (
+                      <ol class="flow">
+                        {(
+                          {
+                            alfagift: ['Enter details', 'Submit request', 'Continue or retry'],
+                            'livin-merchant': ['Feature', 'Shared interface', 'Implementation'],
+                            moladin: ['Feature work', 'Release review', 'Rollout'],
+                          } as Record<string, string[]>
+                        )[p.slug].map((step) => (
+                          <li>{step}</li>
+                        ))}
+                      </ol>
+                    )}
+                </section>
+              ))}
+            {story && <small>Illustrative mockup. Screens and sample data are for demonstration.</small>}
+            {p.url && (
+              <a class="pill" href={p.url} target="_blank" rel="noreferrer">
+                {p.url.includes('github.com')
+                  ? 'View on GitHub'
+                  : p.url.includes('play.google')
+                    ? 'Google Play'
+                    : 'Visit website'}{' '}
+                <ArrowUpRight size={18} />
+              </a>
+            )}
+            <ProjectNext project={next} />
+          </div>
+        </>
+      )}
+    </article>
+  </div>
+</Layout>

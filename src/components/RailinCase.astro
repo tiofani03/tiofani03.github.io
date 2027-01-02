@@ -1,0 +1,317 @@
+---
+import Moon from '@lucide/astro/icons/moon'
+import Sun from '@lucide/astro/icons/sun'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+const asset = (name: string) => `/gallery/railin/${name}`
+const screen = (name: string) => `/gallery/railin/screens/${name}.webp`
+
+const stats = [
+  { value: '2,089', label: 'Daily trips' },
+  { value: '48,685', label: 'Timetable entries' },
+  { value: '436', label: 'Mapped stations' },
+]
+
+const mobileCols = [
+  { speed: -18, name: 'mobile-map', alt: 'Railin mobile live map showing train markers' },
+  { speed: 18, name: 'mobile-detail', alt: 'Railin mobile train detail sheet for Anggrek KA 4' },
+  {
+    speed: -18,
+    name: 'mobile-discover',
+    alt: 'Railin mobile Jelajahi tab with route search and network tools',
+  },
+  {
+    speed: 18,
+    name: 'mobile-planner',
+    alt: 'Railin mobile Perjalanan tab with saved routes and collections',
+  },
+]
+---
+
+<railin-story>
+  <div class="rl-progress-track" aria-hidden="true">
+    <div class="rl-progress-fill"></div>
+  </div>
+
+  <div class="prose rl-story">
+    <section class="rl-hero">
+      <div class="rl-poster">
+        <div class="rl-hero-head">
+          <span class="rl-eyebrow">Personal project / Web app</span>
+          <h1 id="detail-title">
+            Railin<span class="rl-dot">.</span>
+          </h1>
+          <p class="rl-lead">
+            I built a map that estimates where each train should be between stations.
+          </p>
+          <a class="rl-btn-primary" href="https://railin.my.id/demo/" target="_blank" rel="noreferrer">
+            Explore the map <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <button class="rl-light" aria-label="Night scene" aria-pressed="false" hidden>
+          <Moon size={17} />
+          <Sun size={17} />
+          <span>Night</span>
+        </button>
+        <div class="rl-cinema-frame">
+          <img
+            class="rl-cinema-day"
+            src={asset('cc201-jawa.webp')}
+            alt="CC 201 locomotive and passenger train crossing a sunlit Javanese bridge"
+            width="1881"
+            height="836"
+          />
+          <svg class="rl-cinema-motion" viewBox="0 0 1881 836" aria-hidden="true">
+            <defs>
+              <clipPath id="rl-bed">
+                <path d="M972 732 1083 732 957 836H790Z" />
+              </clipPath>
+              <clipPath id="rl-engine">
+                <path d="M901 569V540H910V438L928 430V371L996 303 1022 288 1042 278H1160L1229 303 1425 379 1432 507 1180 676 1115 719 944 711 950 680 920 674Z" />
+              </clipPath>
+              <clipPath id="rl-glass">
+                <path d="M1021 347H1072V381H1021ZM1103 346H1159V381H1103Z" />
+              </clipPath>
+              <clipPath id="rl-coach-windows">
+                <path d="M1459 420 1549 417 1549 441 1459 452ZM1578 416 1645 412 1645 430 1578 436ZM1666 411 1717 409 1717 421 1666 427ZM1737 406 1777 404 1777 416 1737 420Z" />
+              </clipPath>
+              <clipPath id="rl-coach-1">
+                <path d="M1416 394 1427 382 1534 390 1563 400 1565 452 1418 505Z" />
+              </clipPath>
+              <clipPath id="rl-coach-2">
+                <path d="M1564 400 1573 390 1644 393 1653 401 1654 438 1564 460Z" />
+              </clipPath>
+              <clipPath id="rl-coach-3">
+                <path d="M1653 401 1659 394 1715 393 1724 400 1725 426 1654 439Z" />
+              </clipPath>
+              <clipPath id="rl-coach-4">
+                <path d="M1724 400 1730 394 1775 394 1784 399 1785 420 1725 428Z" />
+              </clipPath>
+              <clipPath id="rl-coach-5">
+                <path d="M1784 399 1789 394 1819 392 1826 396 1826 415 1785 421Z" />
+              </clipPath>
+              <clipPath id="rl-coach-6">
+                <path d="M1826 396 1830 391Q1863 390 1867 378L1870 401Q1860 412 1826 416Z" />
+              </clipPath>
+              <g id="rl-train-paint">
+                <image width="1881" height="836" href={asset('cc201-jawa.webp')} />
+              </g>
+              <g id="rl-coach-paint">
+                <use href="#rl-train-paint" />
+                <g clip-path="url(#rl-coach-windows)">
+                  <path class="rl-shine side" fill="url(#rl-reflect)" d="m1340 458 23-60h90l-23 60Z" />
+                </g>
+              </g>
+              <linearGradient id="rl-shade" x2="0" y2="1">
+                <stop stop-color="#060f20" />
+                <stop offset=".4" stop-color="#0a1c31" stop-opacity=".1" />
+                <stop offset="1" stop-color="#000" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="rl-reflect">
+                <stop stop-color="#fff" stop-opacity="0" />
+                <stop offset=".85" stop-color="#fff" stop-opacity=".53" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <pattern id="rl-sleeper" width="36" height="28" patternUnits="userSpaceOnUse">
+                <path fill="#302532" d="M0 0h36v28H0z" />
+                <path fill="currentColor" d="M0 3h36v11H0z" />
+                <path stroke="#ffdc99" stroke-width="2.5" d="M0 3h36" />
+                <path stroke="#895039" stroke-width="1.6" d="M0 12h36M0 8h12" />
+                <path fill="#a17a59" d="M0 22l3-4 6 1 4 6H0Zm16 3 3-4 4 1 1 3zm10-1 4-7 6 5v3z" />
+              </pattern>
+              <path id="rl-tie" fill="url(#rl-sleeper)" d="M-650 308H0v28h-650Z" />
+            </defs>
+            <g clip-path="url(#rl-bed)">
+              <g transform="translate(1300 536) skewY(2)">
+                <g class="rl-sleepers">
+                  <use href="#rl-tie" transform="scale(1.09091)" />
+                  <use href="#rl-tie" />
+                  <use href="#rl-tie" transform="scale(.91667)" />
+                  <use href="#rl-tie" transform="scale(.84028)" />
+                  <use href="#rl-tie" transform="scale(.77025)" />
+                  <use href="#rl-tie" transform="scale(.70607)" />
+                  <use href="#rl-tie" transform="scale(.64723)" />
+                  <use href="#rl-tie" transform="scale(.59329)" />
+                  <use href="#rl-tie" transform="scale(.54385)" />
+                  <use href="#rl-tie" transform="scale(.49853)" />
+                  <use href="#rl-tie" transform="scale(.457)" />
+                </g>
+              </g>
+              <path fill="url(#rl-shade)" d="M750 697h390v139H750Z" />
+            </g>
+            <g class="rl-post" stroke="#142e44" stroke-width="3" stroke-linejoin="round">
+              <path fill="#fff2bf" d="M597 808V717l7-7h14l7 5v82l-7 5Z" />
+              <path fill="#b49061" d="M618 710v92l7-5v-82Z" />
+              <path fill="#173553" d="m597 746 21-3v57l-21 8Z" />
+              <path stroke="#ffc335" stroke-width="9" d="m598 767 19-8" />
+            </g>
+            <g class="rl-coach" style="--lag:.72s; --lift:-.48px; --pivot:1826px 416px">
+              <use href="#rl-train-paint" clip-path="url(#rl-coach-6)" />
+            </g>
+            <g class="rl-coach" style="--lag:.60s; --lift:-.62px; --pivot:1784px 421px">
+              <use href="#rl-train-paint" clip-path="url(#rl-coach-5)" />
+            </g>
+            <g class="rl-coach" style="--lag:.48s; --lift:-.80px; --pivot:1724px 428px">
+              <use href="#rl-coach-paint" clip-path="url(#rl-coach-4)" />
+            </g>
+            <g class="rl-coach" style="--lag:.36s; --lift:-1.0px; --pivot:1653px 439px">
+              <use href="#rl-coach-paint" clip-path="url(#rl-coach-3)" />
+            </g>
+            <g class="rl-coach" style="--lag:.24s; --lift:-1.25px; --pivot:1564px 460px">
+              <use href="#rl-coach-paint" clip-path="url(#rl-coach-2)" />
+            </g>
+            <g class="rl-coach" style="--lag:.12s; --lift:-1.6px; --pivot:1416px 505px">
+              <use href="#rl-coach-paint" clip-path="url(#rl-coach-1)" />
+            </g>
+            <g class="rl-cab">
+              <use href="#rl-train-paint" clip-path="url(#rl-engine)" />
+              <g clip-path="url(#rl-glass)">
+                <path class="rl-shine" fill="url(#rl-reflect)" d="m810 417 48-90h95l-48 90Z" />
+              </g>
+            </g>
+            <g class="rl-glints" fill="#fff9ca">
+              <path d="m853 749 29 3-29 3-4 9-2-9-25-3 26-3 3-8Z" />
+              <path d="m1056 764 22 2-22 3-2 8-2-8-20-3 20-2 2-7Z" />
+            </g>
+          </svg>
+
+          <img class="rl-night" data-src={asset('cc201-jawa-malam.webp')} alt="" />
+        </div>
+      </div>
+      <div class="rl-stat-strip">
+        <div class="rl-ticket">
+          <b>GAPEKA 2026</b>
+          <span>Timetable data</span>
+        </div>
+        {stats.map((s) => (
+          <div class="rl-stat-item">
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="rl-journey" data-reveal>
+      <div class="rl-section-head">
+        <h2>Where is the train between stops?</h2>
+        <p>
+          I started with a 1,615-page timetable. It tells me when a train reaches a station, but leaves
+          the stretch in between blank. I use the time between scheduled stops to estimate how far the
+          train has travelled along the tracks mapped in OpenStreetMap.
+        </p>
+      </div>
+      <div class="rl-demo">
+        <div class="rl-service">
+          <div>
+            <span>KA 4 · Demo</span>
+            <strong>Anggrek</strong>
+          </div>
+          <output>20:56 WIB</output>
+        </div>
+        <label>
+          <span class="rl-instruction">Slide to change the time</span>
+          <input type="range" min="0" max="479" value="61" aria-label="Journey time" />
+        </label>
+        <div class="rl-stops">
+          <span>
+            Gambir<small>19:55</small>
+          </span>
+          <span>
+            Surabaya Pasarturi<small>03:54 · next day</small>
+          </span>
+        </div>
+        <p>
+          <span hidden>Next day · </span>Elapsed time · <b>13%</b> of 7 h 59 min
+        </p>
+      </div>
+    </section>
+
+    <section class="rl-showcase-desktop" data-reveal>
+      <div class="rl-section-head">
+        <h2>Following Anggrek on the map</h2>
+        <p>
+          At 20:56 WIB, Railin places KA 4 between Kosambi and Dawuan. Open the train detail to see the
+          next stop and its scheduled arrival. Delays can shift the actual position.
+        </p>
+      </div>
+
+      <div class="rl-desktop-stage" data-view="map">
+        <div class="rl-screen-frame rl-desktop-frame">
+          <img
+            class="rl-shot-map"
+            src={screen('desktop-map')}
+            alt="Railin desktop live railway map with estimated train positions"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="rl-shot-detail"
+            src={screen('desktop-detail')}
+            alt="Railin desktop view with Anggrek KA 4 route highlighted and live schedule progress panel"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="rl-segmented" role="group" aria-label="Switch desktop map view">
+          <button type="button" data-rl-desktop-tab="map" aria-pressed="true">
+            Map
+          </button>
+          <button type="button" data-rl-desktop-tab="detail" aria-pressed="false">
+            Train detail
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rl-showcase-mobile" data-reveal>
+      <div class="rl-section-head">
+        <h2>A map you can use one-handed</h2>
+        <p>
+          I put search, train details and saved trips in a bottom sheet so the route stays in view as you
+          plan.
+        </p>
+      </div>
+
+      <div class="rl-mobile-grid">
+        {mobileCols.map((col, idx) => (
+          <div
+            class:list={['rl-mobile-col', { 'is-offset': idx % 2 === 1 }]}
+            data-rl-col
+            data-speed={col.speed}
+          >
+            <figure class="rl-mobile-shot">
+              <img src={screen(col.name)} alt={col.alt} width="780" height="1688" loading="lazy" />
+            </figure>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="rl-closing" data-reveal>
+      <img
+        class="rl-closing-bg"
+        src={asset('cc201-stasiun-senja.webp')}
+        alt="CC 201 locomotive resting at a golden hour West Java colonial railway station"
+        loading="lazy"
+        width="1800"
+        height="600"
+      />
+      <div class="rl-closing-scrim" aria-hidden="true"></div>
+      <div class="rl-closing-content">
+        <h2>Find your train</h2>
+        <p>Look up a station or follow a journey from departure to arrival.</p>
+        <a class="rl-btn-primary" href="https://railin.my.id/" target="_blank" rel="noreferrer">
+          Open railin.my.id <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </section>
+
+    <div class="rl-next-wrap">
+      <slot />
+    </div>
+  </div>
+</railin-story>

@@ -1,0 +1,384 @@
+---
+import type { Project } from '../data/work'
+import HeartPulse from '@lucide/astro/icons/heart-pulse'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import Bell from '@lucide/astro/icons/bell'
+import MapPin from '@lucide/astro/icons/map-pin'
+import Clock from '@lucide/astro/icons/clock'
+import CircleCheck from '@lucide/astro/icons/circle-check'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => `/gallery/sidoremi/screens/${name}.webp`
+const screens = ['splash', 'onboarding', 'login', 'otp', 'role_setup', 'donor_detail']
+const stack = [
+  [
+    'Multi-Module Clean Architecture',
+    ':app, :core, :modules:auth, and :modules:donor with UseCase/Interactor boundaries',
+  ],
+  [
+    'Kotlin & MVVM',
+    'ViewBinding, Coroutines, LiveData, and reactive UI state across fragments',
+  ],
+  [
+    'Koin DI',
+    'Modular dependency injection split across core, auth, and donor feature modules',
+  ],
+  [
+    'Room & SQLCipher',
+    'Encrypted local database for blood types and personal donor records',
+  ],
+  [
+    'Firebase Suite',
+    'Phone OTP Auth, Firestore, Cloud Messaging push notifications, and Analytics',
+  ],
+  [
+    'Retrofit & Paging 3',
+    'Paginated donor and recipient feeds with Chucker network inspection',
+  ],
+  [
+    'Navigation Component',
+    'Type-safe multi-graph navigation (auth_nav, main_nav, detail_nav, donor_graph)',
+  ],
+  [
+    'Coil, uCrop & Lottie',
+    'Avatar loading, image cropping/compression (Luban), and lightweight animations',
+  ],
+]
+---
+
+<sidoremi-story>
+  <div class="sd-progress-track" aria-hidden="true">
+    <div class="sd-progress-fill"></div>
+  </div>
+
+  <div class="sd-hero" aria-hidden="true">
+    <div class="sd-aura sd-aura-core"></div>
+
+    <div class="sd-particles">
+      <span class="sd-mote" style="--x: 12%; --d: 0s; --dur: 6.4s; --s: 5px; --drift: 14px;"></span>
+      <span class="sd-mote is-warm" style="--x: 24%; --d: 2.2s; --dur: 5.8s; --s: 6px; --drift: -12px;"></span>
+      <span class="sd-mote is-rose" style="--x: 38%; --d: 1.1s; --dur: 6.8s; --s: 4.5px; --drift: 16px;"></span>
+      <span class="sd-mote" style="--x: 52%; --d: 3.1s; --dur: 6.1s; --s: 5px; --drift: -14px;"></span>
+      <span class="sd-mote is-warm" style="--x: 66%; --d: 0.7s; --dur: 6.5s; --s: 6px; --drift: 12px;"></span>
+      <span class="sd-mote is-rose" style="--x: 79%; --d: 2.6s; --dur: 5.9s; --s: 4.5px; --drift: -10px;"></span>
+      <span class="sd-mote" style="--x: 90%; --d: 1.5s; --dur: 6.3s; --s: 5px; --drift: 14px;"></span>
+    </div>
+
+    <div class="sd-device sd-hero-back" data-hero-parallax data-speed="22">
+      <img decoding="async" src={src('onboarding')} alt="" />
+    </div>
+    <div class="sd-device sd-hero-front" data-hero-parallax data-speed="-14">
+      <img decoding="async" src={src('splash')} alt="" />
+    </div>
+    <div class="sd-mascot-hero" data-hero-parallax data-speed="-20">
+      <img decoding="async" src="/gallery/sidoremi/mascot.webp" alt="" />
+    </div>
+  </div>
+
+  <div class="prose sd-story">
+    <div class="sd-intro">
+      <span class="sd-eyebrow">Client Project · {project.title}</span>
+      <h1 id="detail-title">Connecting blood donors{'\n'}for children with Thalassemia</h1>
+      <p>
+        SiDoremi (“Give Blood, Save Life”) is an Android blood-donor community app built to help
+        families of children with Thalassemia find compatible donors, coordinate bookings, and
+        manage donation history across two dedicated roles: <em>Pendonor</em> and <em>Penerima</em>.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Role</dt>
+          <dd>Client Project · Android</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>Multi-Module Clean · MVVM</dd>
+        </div>
+        <div>
+          <dt>Security &amp; Sync</dt>
+          <dd>SQLCipher · Firebase · Paging 3</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="sd-band" data-reveal>
+      <HeartPulse aria-hidden="true" />
+      <h2>Two roles, one life-saving workflow</h2>
+      <p>
+        From low-friction phone verification to blood-type matching and scheduled donor bookings,
+        both donors and Thalassemia families move through one cohesive Android experience.
+      </p>
+    </section>
+
+    <section class="sd-row">
+      <div data-reveal>
+        <span class="sd-eyebrow">01 / Onboarding &amp; OTP Verification</span>
+        <h3>Phone-first sign-in with explicit role selection</h3>
+        <p>
+          New users verify with a <code>+62</code> phone number via Firebase Auth OTP, complete
+          their profile and blood type, and choose whether they are joining as a{' '}
+          <strong>Pendonor</strong> (donor) or <strong>Penerima / Anak-anak</strong> (Thalassemia
+          recipient family).
+        </p>
+        <p>
+          The entire onboarding and verification flow lives inside the isolated{' '}
+          <code>:modules:auth</code> module, keeping authentication state cleanly separated from
+          post-login matching dashboards.
+        </p>
+      </div>
+      <div class="sd-pair-showcase" data-reveal>
+        <div class="sd-device">
+          <img
+            decoding="async"
+            loading="lazy"
+            src={src('login')}
+            alt="SiDoremi phone number login screen"
+          />
+        </div>
+        <div class="sd-device sd-secondary" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('role_setup')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-row sd-row-mock">
+      <div data-reveal>
+        <span class="sd-eyebrow">02 / Dual-Role Matching Dashboard</span>
+        <h3>Tailored home feeds for recipients and donors</h3>
+        <p>
+          Once signed in, <code>AppRouter</code> routes users to role-specific dashboards. Recipient
+          families filter compatible donors by blood type, track active booking countdowns, and swap
+          donors if plans change.
+        </p>
+        <p>
+          Donors toggle their availability, review incoming Thalassemia requests nearby, and keep
+          track of past donations from the <code>:modules:donor</code> feature module.
+        </p>
+      </div>
+
+      <div class="sd-mock-wrap" data-reveal>
+        <div class="sd-tabs screen-switcher" role="tablist" aria-label="SiDoremi role dashboards">
+          <button type="button" class="sd-tab" role="tab" data-screen="recipient" aria-selected="true">
+            Penerima · Recipient
+          </button>
+          <button type="button" class="sd-tab" role="tab" data-screen="donor" aria-selected="false">
+            Pendonor · Donor
+          </button>
+        </div>
+
+        <div class="sd-mock-phone" data-panel="recipient">
+          <div class="sd-mock-status" aria-hidden="true">
+            <span>09:41</span>
+            <span class="sd-mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="sd-mock-header">
+            <div>
+              <small>Hallo, Selamat Pagi</small>
+              <strong>Keluarga Raka Pratama</strong>
+            </div>
+            <div class="sd-mock-actions" aria-hidden="true">
+              <span class="sd-icon-btn"><Bell size={15} /></span>
+              <span class="sd-avatar">RP</span>
+            </div>
+          </div>
+
+          <div class="sd-blood-pills" aria-label="Blood type filter">
+            <span class="is-active">AB+</span>
+            <span>A+</span>
+            <span>B+</span>
+            <span>O+</span>
+          </div>
+
+          <div class="sd-booking-card">
+            <div class="sd-booking-top">
+              <span class="sd-pill-live">Booking Aktif</span>
+              <button type="button" class="sd-swap-btn" tabindex="-1">Ganti Pendonor</button>
+            </div>
+            <div class="sd-booking-meta">
+              <Clock size={14} aria-hidden="true" />
+              <span>Selesai otomatis dalam <strong>23:42:10</strong></span>
+            </div>
+            <p class="sd-booking-sub">RSUD Dr. Soetomo · Raka membutuhkan 2 kantong AB+</p>
+          </div>
+
+          <div class="sd-list-head">
+            <span>Pendonor Cocok</span>
+            <small>Terdekat</small>
+          </div>
+
+          <div class="sd-donor-card">
+            <div class="sd-blood-badge">AB+</div>
+            <div class="sd-donor-info">
+              <strong>Dimas Wijaya</strong>
+              <span><MapPin size={12} aria-hidden="true" /> Surabaya · 2.4 km</span>
+            </div>
+            <span class="sd-status-ok">Tersedia</span>
+          </div>
+
+          <div class="sd-donor-card">
+            <div class="sd-blood-badge">AB+</div>
+            <div class="sd-donor-info">
+              <strong>Siti Rahmawati</strong>
+              <span><MapPin size={12} aria-hidden="true" /> Sidoarjo · 5.1 km</span>
+            </div>
+            <span class="sd-status-ok">Tersedia</span>
+          </div>
+        </div>
+
+        <div class="sd-mock-phone" data-panel="donor" hidden>
+          <div class="sd-mock-status" aria-hidden="true">
+            <span>09:41</span>
+            <span class="sd-mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="sd-mock-header">
+            <div>
+              <small>Hallo, Selamat Pagi</small>
+              <strong>Dimas Wijaya · AB+</strong>
+            </div>
+            <div class="sd-mock-actions" aria-hidden="true">
+              <span class="sd-icon-btn"><Bell size={15} /></span>
+              <span class="sd-avatar is-donor">DW</span>
+            </div>
+          </div>
+
+          <div class="sd-availability-bar">
+            <span><CircleCheck size={15} aria-hidden="true" /> Status: Siap Mendonor</span>
+            <span class="sd-toggle-pill">Aktif</span>
+          </div>
+
+          <div class="sd-list-head">
+            <span>Permintaan Donor Masuk</span>
+            <small>2 mendesak</small>
+          </div>
+
+          <div class="sd-donor-card is-request">
+            <div class="sd-blood-badge">AB+</div>
+            <div class="sd-donor-info">
+              <strong>Ananda Raka (7 th)</strong>
+              <span><MapPin size={12} aria-hidden="true" /> RSUD Dr. Soetomo · 2.4 km</span>
+            </div>
+            <span class="sd-urgency-tag">Mendesak</span>
+          </div>
+
+          <div class="sd-donor-card is-request">
+            <div class="sd-blood-badge">AB+</div>
+            <div class="sd-donor-info">
+              <strong>Nadia Putri (9 th)</strong>
+              <span><MapPin size={12} aria-hidden="true" /> PMI Surabaya · 4.8 km</span>
+            </div>
+            <span class="sd-action-chip">Detail</span>
+          </div>
+
+          <div class="sd-history-summary">
+            <div>
+              <strong>4×</strong>
+              <span>Total Donor</span>
+            </div>
+            <div>
+              <strong>14 Mei</strong>
+              <span>Donor Terakhir</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Terverifikasi</span>
+            </div>
+          </div>
+        </div>
+
+        <small class="sd-mock-caption">
+          Interactive UI reconstruction from the app’s Android layouts; illustrative sample data.
+        </small>
+      </div>
+    </section>
+
+    <section class="sd-row sd-arch">
+      <div data-reveal>
+        <span class="sd-eyebrow">03 / Donor Detail, Privacy &amp; Local Encryption</span>
+        <h3>Explicit privacy safeguards backed by SQLCipher</h3>
+        <p>
+          Before initiating contact from the donor detail screen, the app displays blood type, age,
+          full address, and a clear privacy reminder warning users never to share sensitive
+          personal data prematurely.
+        </p>
+        <p>
+          Under the hood, <code>:core</code> encrypts locally cached blood-type and donor records
+          with <strong>Room + SQLCipher</strong>, while Firebase Cloud Messaging delivers real-time
+          booking updates.
+        </p>
+      </div>
+      <div class="sd-scene" data-reveal>
+        <div class="sd-plane">
+          <img class="sd-side-left" decoding="async" src={src('otp')} alt="" loading="lazy" />
+          <div class="sd-featured">
+            <img
+              decoding="async"
+              src={src('donor_detail')}
+              alt="SiDoremi donor detail and privacy notice screen"
+            />
+          </div>
+          <img class="sd-side-right" decoding="async" src={src('splash')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-stack" data-reveal aria-label="Tech stack">
+      <div class="sd-stack-head">
+        <div>
+          <span class="sd-eyebrow">Architecture &amp; Libraries</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sd-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the app</h2>
+      <p>
+        Six original screens spanning splash, onboarding, phone OTP, role setup, and donor details.
+      </p>
+    </section>
+
+    <section class="sd-marquee" data-reveal aria-label="SiDoremi screen gallery">
+      <div class="sd-track" data-parallax-track>
+        {screens.map((name) => (
+          <div class="sd-device">
+            <img
+              decoding="async"
+              src={src(name)}
+              alt={`SiDoremi ${name.replace('_', ' ')} screen`}
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sd-reflection" data-reveal>
+      <h3>Key takeaway</h3>
+      <div>
+        <p>
+          Building SiDoremi meant balancing warm, approachable community UX for Thalassemia
+          families with strict engineering boundaries—separating authentication and donor features
+          into dedicated modules and encrypting sensitive local data with SQLCipher.
+        </p>
+        <p>
+          The archived screenshots above reflect early development builds with placeholder sample
+          data.
+        </p>
+      </div>
+    </section>
+    <slot />
+  </div>
+</sidoremi-story>

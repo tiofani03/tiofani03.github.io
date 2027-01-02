@@ -1,0 +1,293 @@
+---
+import AlfagiftHero from './AlfagiftHero.astro'
+import profile from '../data/profile.json'
+import { stories, type Project } from '../data/work'
+import Check from '@lucide/astro/icons/circle-check'
+import PhoneCall from '@lucide/astro/icons/phone-call'
+import Phone from '@lucide/astro/icons/phone'
+import User from '@lucide/astro/icons/user-round'
+import Lock from '@lucide/astro/icons/lock-keyhole'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import ChevronLeft from '@lucide/astro/icons/chevron-left'
+import ChevronRight from '@lucide/astro/icons/chevron-right'
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const job = profile.experience.find((item) => item.slug === project.slug)!
+const {
+  title,
+  period,
+  sections: [transport, auth, orders],
+} = stories[project.slug]
+const asset = (name: string) => '/gallery/alfagift/' + name + '.webp'
+const screenshots = [
+  ['splash', 'Welcome screen'],
+  ['sign-in', 'Sign-in and registration'],
+  ['password', 'Password entry'],
+  ['home', 'Storefront'],
+  ['chat', 'Order conversation'],
+  ['incoming-call', 'Incoming call in chat'],
+  ['voice-call', 'In-app voice call'],
+  ['shopping-cart', 'Shopping cart'],
+  ['custom-order', 'Drink customizations'],
+  ['order-history', 'Order history'],
+]
+---
+
+<alfagift-story>
+  <div class="ag-progress" aria-hidden="true"></div>
+  <AlfagiftHero />
+
+  <div class="ag-intro">
+    <span class="ag-meta">Case study · {project.title}</span>
+    <h1 id="detail-title">{title.replace(' for ', '\nfor ')}</h1>
+    <p>
+      I used Kotlin Multiplatform to build voice calls for Android and iOS. I also worked on real-time
+      chat between customers and store staff.
+    </p>
+    <dl>
+      <div>
+        <dt>Company</dt>
+        <dd>{job.company.split(' · ')[0]}</dd>
+      </div>
+      <div>
+        <dt>Role</dt>
+        <dd>{job.role}</dd>
+      </div>
+      <div>
+        <dt>Period</dt>
+        <dd>{period}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="ag-band">
+    <PhoneCall aria-hidden="true" />
+    <h2>From a prototype to 300,000 daily users</h2>
+    <p>
+      I started with a small R&amp;D project to get two phones talking. Along the way, I learned how to
+      signal a call with MQTT and establish an audio connection with WebRTC and ICE.
+    </p>
+  </section>
+
+  <section class="ag-row ag-contact">
+    <div class="ag-copy">
+      <span class="ag-meta">01 / Call signalling</span>
+      <h3>{transport[0]}</h3>
+      <p>{transport[1]}</p>
+      <p>{transport[2]}</p>
+    </div>
+    <div class="ag-stage">
+      <div class="ag-back ag-call-back" aria-hidden="true">
+        <img src={asset('avatar')} alt="" loading="lazy" />
+        <strong>Alfamart</strong>
+        <img src={asset('controls')} alt="" loading="lazy" />
+      </div>
+      <div
+        class="ag-phone"
+        role="img"
+        aria-label="Example conversation about a coffee order followed by a voice call"
+      >
+        <div class="ag-screen ag-chat">
+          <img src={asset('conversation')} alt="" />
+          <div class="ag-bubbles">
+            <span>Es kopinya bisa less sugar?</span>
+            <span>Bisa, Kak. Saya telepon sebentar ya.</span>
+            <span>
+              <Phone /> Panggilan Suara Masuk
+            </span>
+          </div>
+          <div class="ag-compose">Tulis pesan…</div>
+        </div>
+        <div class="ag-screen ag-call">
+          <img loading="lazy" src={asset('avatar')} alt="" />
+          <strong>Alfamart</strong>
+          <span class="ag-seconds">
+            <span>
+              05:00
+              <br />
+              04:59
+              <br />
+              04:58
+              <br />
+              04:57
+            </span>
+          </span>
+          <img loading="lazy" src={asset('controls')} alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-row ag-auth">
+    <div class="ag-copy">
+      <span class="ag-meta">02 / Android</span>
+      <h3>{auth[0]}</h3>
+      <p>{auth[1]}</p>
+      <p>{auth[2]}</p>
+    </div>
+    <div class="ag-stage">
+      <img class="ag-back" src={asset('welcome')} alt="" loading="lazy" />
+      <div
+        class="ag-phone"
+        role="img"
+        aria-label="Demo of an existing shopper entering a mobile number, entering a password and signing in"
+      >
+        <div class="ag-screen ag-welcome">
+          <img src={asset('store')} alt="" />
+          <div class="ag-form">
+            <User />
+            <strong>Masuk / Daftar</strong>
+            <p>Masukkan No. Handphone atau No. Kartu Member kamu dulu ya.</p>
+            <div class="ag-entry">
+              <span>0812 0000 0000</span>
+            </div>
+            <div class="ag-submit">
+              <span>Masuk / Daftar</span>
+              <b>Memeriksa…</b>
+              <i></i>
+            </div>
+          </div>
+        </div>
+        <div class="ag-screen ag-password">
+          <img src={asset('store')} alt="" />
+          <div class="ag-form">
+            <Lock />
+            <strong>Masuk</strong>
+            <p>
+              Masukkan password untuk no. Handphone / No. Kartu Member ini:
+              <br />
+              <b>08••••••0000</b>
+            </p>
+            <div class="ag-entry">
+              <span>••••••••</span>
+            </div>
+            <p>
+              Lupa password? <b>Reset</b>
+            </p>
+            <div class="ag-submit">
+              Masuk<i></i>
+            </div>
+          </div>
+        </div>
+        <div class="ag-screen ag-signed-in">
+          <Check />
+          <strong>Berhasil masuk</strong>
+          <span>Hai, Tio!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-row ag-orders">
+    <div class="ag-copy">
+      <span class="ag-meta">03 / Cart &amp; order history</span>
+      <h3>{orders[0]}</h3>
+      <p>{orders[1]}</p>
+      <p>{orders[2]}</p>
+    </div>
+    <div class="ag-receipt" lang="id">
+      <div class="ag-product">
+        <img src={asset('coffee')} alt="" width="64" height="64" loading="lazy" />
+        <div>
+          <b>Bean Spot Kopi Es Teler</b>
+          <small>3 gelas</small>
+        </div>
+      </div>
+      <div class="ag-options">
+        <strong>Custom Pesanan</strong>
+        {['Less Ice', 'Less Sugar', 'Less Ice, Less Sugar'].map((choice) => (
+          <div class="ag-choice">
+            <span>{choice}</span>
+            <button aria-label={'Kurangi ' + choice} disabled>
+              −
+            </button>
+            <output>0</output>
+            <button aria-label={'Tambah ' + choice}>+</button>
+          </div>
+        ))}
+        <div class="ag-line">
+          Normal <output>3</output>
+        </div>
+        <button class="ag-action">Lihat riwayat pesanan</button>
+      </div>
+      <div class="ag-history" hidden>
+        <strong>Riwayat Pesanan</strong>
+        <div class="ag-items"></div>
+        <div class="ag-line">
+          Total <b>3 gelas</b>
+        </div>
+        <button class="ag-action">Beli lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-row ag-reflection">
+    <h3>A library for the Android team</h3>
+    <div class="ag-copy">
+      <p>
+        I built a library for navigation between feature modules. Other Android developers at Alfagift
+        now use it in the codebase.
+      </p>
+      <p>I’ve also been learning about biometric authentication and Android security.</p>
+      {project.url && (
+        <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+          Google Play <ArrowUpRight size={18} />
+        </a>
+      )}
+    </div>
+  </section>
+  <section class="ag-gallery" aria-labelledby="ag-gallery-title">
+    <div class="ag-gallery-heading">
+      <h2 id="ag-gallery-title">Inside Alfagift</h2>
+    </div>
+    <ul class="ag-gallery-track" tabindex="0" aria-labelledby="ag-gallery-title">
+      {screenshots.map(([file, caption]) => (
+        <li data-screen={file} data-caption={caption}>
+          <figure>
+            <img
+              src={asset('screens/' + file)}
+              width="540"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+              alt={caption + ' screen in Alfagift'}
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <div class="ag-gallery-controls" hidden>
+      <div class="ag-gallery-nav">
+        <button type="button" data-direction="-1" aria-label="Previous screenshot">
+          <ChevronLeft />
+        </button>
+        <span class="ag-gallery-caption" aria-live="polite"></span>
+        <button type="button" data-direction="1" aria-label="Next screenshot">
+          <ChevronRight />
+        </button>
+      </div>
+      <div class="ag-gallery-pages" role="group" aria-label="Choose a screenshot">
+        {screenshots.map(([, caption], index) => (
+          <button type="button" data-select={index} aria-label={caption}>
+            <span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="ag-delivery">
+    <div class="ag-route" aria-hidden="true">
+      <div class="ag-sun"></div>
+      <div class="ag-hills"></div>
+      <div class="ag-cities"></div>
+      <div class="ag-road"></div>
+      <div class="ag-rider">
+        <img src="/gallery/alfagift/courier.png" width="134" height="134" alt="" loading="lazy" />
+      </div>
+    </div>
+  </div>
+  <slot />
+</alfagift-story>

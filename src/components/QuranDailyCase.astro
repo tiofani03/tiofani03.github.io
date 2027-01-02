@@ -1,0 +1,271 @@
+---
+import type { Project } from '../data/work'
+import BookOpen from '@lucide/astro/icons/book-open'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => `/gallery/qurandaily/screens/${name}.webp`
+const screens = ['welcome', 'home', 'reader', 'tafsir', 'ibadah', 'bookmarks']
+const stack = [
+  [
+    'Kotlin Multiplatform (2.2)',
+    'Shared domain, prayer/Qibla calculators, and data layer for Android & iOS',
+  ],
+  [
+    'Compose Multiplatform (1.9)',
+    'Material 3 Adaptive UI, custom Canvas arch geometry, and dark/light themes',
+  ],
+  [
+    'Multi-Module Architecture',
+    ':composeApp, :core:common, :core:ui, :data:local, :data:remote, :data:source',
+  ],
+  [
+    'Room KMP & DataStore',
+    'Offline-first local storage for surahs, bookmarks, notes, and reading progress',
+  ],
+  [
+    'Ktor 3 & Koin 4',
+    'Multiplatform networking, Kotlinx Serialization, and modular dependency injection',
+  ],
+  [
+    'Voyager & Navigation Compose',
+    'Structured tab flows, reader navigation, and tafsir/note bottom sheets',
+  ],
+  [
+    'Jetpack Glance Widgets',
+    'Native Ayah of the Day Android home-screen widget & Adhan reminders',
+  ],
+  [
+    'Firebase KMP (GitLive)',
+    'Crashlytics, Performance monitoring, and cross-platform telemetry',
+  ],
+]
+---
+
+<qurandaily-story>
+  <div class="qd-progress-track" aria-hidden="true">
+    <div class="qd-progress-fill"></div>
+  </div>
+
+  <div class="qd-hero" aria-hidden="true">
+    <div class="qd-aura qd-aura-core"></div>
+
+    <svg class="qd-arch-bg" viewBox="0 0 240 260" fill="none">
+      <path
+        class="qd-arch-path"
+        d="M40 244 V120 C40 68 84 36 120 16 C156 36 200 68 200 120 V244"
+      />
+      <path
+        class="qd-arch-path qd-arch-inner"
+        d="M66 244 V126 C66 86 95 62 120 46 C145 62 174 86 174 126 V244"
+      />
+    </svg>
+
+    <div class="qd-particles">
+      <span class="qd-mote" style="--x: 12%; --d: 0s; --dur: 6.4s; --s: 5px; --drift: 14px;"></span>
+      <span class="qd-mote is-gold" style="--x: 24%; --d: 2.1s; --dur: 5.9s; --s: 6px; --drift: -12px;"></span>
+      <span class="qd-mote" style="--x: 38%; --d: 1.0s; --dur: 6.8s; --s: 4.5px; --drift: 16px;"></span>
+      <span class="qd-mote is-gold" style="--x: 52%; --d: 3.0s; --dur: 6.1s; --s: 5px; --drift: -14px;"></span>
+      <span class="qd-mote" style="--x: 66%; --d: 0.6s; --dur: 6.5s; --s: 6px; --drift: 12px;"></span>
+      <span class="qd-mote is-gold" style="--x: 79%; --d: 2.5s; --dur: 5.8s; --s: 4.5px; --drift: -10px;"></span>
+      <span class="qd-mote" style="--x: 90%; --d: 1.4s; --dur: 6.3s; --s: 5px; --drift: 14px;"></span>
+    </div>
+
+    <div class="qd-device qd-hero-left" data-hero-parallax data-speed="24">
+      <img decoding="async" src={src('ibadah')} alt="" />
+    </div>
+    <div class="qd-device qd-hero-center" data-hero-parallax data-speed="-16">
+      <img decoding="async" src={src('welcome')} alt="" />
+    </div>
+    <div class="qd-device qd-hero-right" data-hero-parallax data-speed="24">
+      <img decoding="async" src={src('reader')} alt="" />
+    </div>
+  </div>
+
+  <div class="prose qd-story">
+    <div class="qd-intro">
+      <span class="qd-eyebrow">Personal Project · {project.title}</span>
+      <h1 id="detail-title">Calm daily Quran reading{'\n'}and worship companion</h1>
+      <p>
+        QuranDaily is my personal Kotlin Multiplatform and Compose Multiplatform app designed around{' '}
+        <em>Clean &amp; Elegant Geometric</em> minimalism—bringing together Uthmani script reading,
+        Kemenag RI tafsir, prayer schedules, a live Qibla compass, and digital tasbih across Android
+        and iOS.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Role</dt>
+          <dd>Personal Project · Solo KMP</dd>
+        </div>
+        <div>
+          <dt>UI System</dt>
+          <dd>Compose Multiplatform · M3</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>Multi-Module Clean · Glance</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="qd-band" data-reveal>
+      <BookOpen aria-hidden="true" />
+      <h2>Geometric calm, built for daily consistency</h2>
+      <p>
+        Outlined surfaces, generous negative space, crisp <code>LPMQ Isep Misbah</code> Uthmani
+        typography, and offline-first speed keep every reading and worship session distraction-free.
+      </p>
+    </section>
+
+    <section class="qd-row">
+      <div data-reveal>
+        <span class="qd-eyebrow">01 / Quran Reader &amp; Kemenag Tafsir</span>
+        <h3>Distraction-free Uthmani script with inline tafsir</h3>
+        <p>
+          Browse all 114 surahs and 30 juz with adjustable <code>LPMQ Isep Misbah</code> Arabic
+          script, Latin transliteration, Indonesian translation, and a persistent global audio
+          player.
+        </p>
+        <p>
+          Tapping any verse opens an inline <strong>Tafsir Ringkas Kemenag RI</strong> modal sheet
+          alongside personal notes, keeping deeper study one gesture away without leaving the page.
+        </p>
+      </div>
+      <div class="qd-pair-showcase" data-reveal>
+        <div class="qd-device">
+          <img
+            decoding="async"
+            loading="lazy"
+            src={src('reader')}
+            alt="QuranDaily surah reader screen for Surah Maryam"
+          />
+        </div>
+        <div class="qd-device qd-secondary" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('tafsir')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="qd-row qd-arch">
+      <div data-reveal>
+        <span class="qd-eyebrow">02 / Prayer Times, Qibla &amp; Digital Tasbih</span>
+        <h3>Live Qibla telemetry and daily worship tools</h3>
+        <p>
+          The <em>Ibadah</em> tab unifies GPS and city-preset prayer schedules, Hijri dates, next
+          prayer countdowns, and a live <strong>Qibla compass</strong> with Kaaba alignment
+          telemetry and Adhan notification scheduling.
+        </p>
+        <p>
+          A minimalist <strong>Digital Tasbih</strong> counter pairs with quick-resume cards on the
+          welcome screen so users can pick up dhikr or reading right where they left off.
+        </p>
+      </div>
+      <div class="qd-scene" data-reveal>
+        <div class="qd-plane">
+          <img class="qd-side-left" decoding="async" src={src('welcome')} alt="" loading="lazy" />
+          <div class="qd-featured">
+            <img
+              decoding="async"
+              src={src('ibadah')}
+              alt="QuranDaily Ibadah screen with prayer times and Qibla compass"
+            />
+          </div>
+          <img class="qd-side-right" decoding="async" src={src('home')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="qd-row">
+      <div data-reveal>
+        <span class="qd-eyebrow">03 / Bookmarks, Notes &amp; Home Widgets</span>
+        <h3>Offline-first collections and Glance widgets</h3>
+        <p>
+          Saved surahs, bookmarked verses, and personal notes are organized into a three-tab
+          collection backed locally by <strong>Room KMP + SQLite</strong> for instant offline
+          access.
+        </p>
+        <p>
+          On Android, a native <strong>Jetpack Glance</strong> <em>Ayah of the Day</em> widget
+          surfaces daily verses directly on the home screen alongside curated surah recommendations.
+        </p>
+      </div>
+      <div class="qd-pair-art" data-reveal>
+        <div class="qd-device">
+          <img
+            decoding="async"
+            src={src('home')}
+            alt="QuranDaily surah directory and Ayah of the Day screen"
+            loading="lazy"
+          />
+        </div>
+        <div class="qd-device qd-secondary" aria-hidden="true">
+          <img decoding="async" src={src('bookmarks')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="qd-stack" data-reveal aria-label="Tech stack">
+      <div class="qd-stack-head">
+        <div>
+          <span class="qd-eyebrow">Architecture &amp; Libraries</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="qd-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the app</h2>
+      <p>
+        Six screens spanning welcome, surah directory, reader, Kemenag tafsir, Qibla ibadah, and
+        saved collections.
+      </p>
+    </section>
+
+    <section class="qd-marquee" data-reveal aria-label="QuranDaily screen gallery">
+      <div class="qd-track" data-parallax-track>
+        {screens.map((name) => (
+          <div class="qd-device">
+            <img
+              decoding="async"
+              src={src(name)}
+              alt={`QuranDaily ${name} screen`}
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="qd-reflection" data-reveal>
+      <h3>Key takeaway</h3>
+      <div>
+        <p>
+          Building QuranDaily as a personal Kotlin Multiplatform product let me pair a calm,
+          geometric design system with shared prayer, Qibla, and Quran data logic across Android
+          and iOS—shipping a focused reading experience to Google Play.
+        </p>
+        {project.url && (
+          <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+            Google Play <ArrowUpRight size={18} />
+          </a>
+        )}
+      </div>
+    </section>
+    <slot />
+  </div>
+</qurandaily-story>

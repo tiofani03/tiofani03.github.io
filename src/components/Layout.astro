@@ -1,0 +1,100 @@
+---
+import profile from '../data/profile.json'
+import '../styles/site.css'
+import '../styles/art.css'
+// Project dialogs fetch only the article, so their styles also belong on the opening page.
+import '../styles/lekasehat.css'
+import '../styles/livin-merchant.css'
+import '../styles/moladin.css'
+import '../styles/pokedata.css'
+import '../styles/nontonterus.css'
+import '../styles/vainglory.css'
+import '../styles/inovasi-desa.css'
+import '../styles/railin.css'
+import '../styles/safekamu.css'
+import '../styles/alfagift.css'
+import '../styles/sidoremi.css'
+import '../styles/qurandaily.css'
+import '../styles/localflow.css'
+import '../styles/fintrack.css'
+import X from '@lucide/astro/icons/x'
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+  home?: boolean
+}
+const {
+  title,
+  description = 'Tio Fani is a software engineer in Indonesia building mobile products for retail, banking, automotive and healthcare.',
+  image = 'home',
+  home = false,
+} = Astro.props
+const pageTitle = title ? title + ' — Tio Fani' : 'Tio Fani — Software Engineer'
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f6ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/social/' + image + '.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top" class:list={{ home }}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="shell">
+      <a class="brand" href={home ? '#top' : '/'} aria-label="Tio Fani, home">
+        <img src="/favicon.svg" alt="" width="54" height="54" />
+      </a>
+      <nav aria-label="Main">
+        {['Work', 'About', 'Contact'].map((label, i) => (
+          <a
+            href={(home ? '' : '/') + '#' + label.toLowerCase()}
+            aria-current={i === 0 ? 'location' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div class="social">
+        <a href={profile.linkedin} aria-label="LinkedIn" class="circle">
+          <svg viewBox="0 0 24 24" width="20" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="5" r="2.4" />
+            <path d="M3 9h4v12H3zm6 0h4v1.7C14 9.3 15 8.6 17 8.6c3 0 4.4 1.8 4.4 5.7V21h-4.2v-6.2c0-1.7-.4-2.6-1.9-2.6-1.6 0-2.2 1.1-2.2 3V21H9z" />
+          </svg>
+        </a>
+        <a href={'mailto:' + profile.email} aria-label="Email Tio" class="circle">
+          <svg viewBox="0 0 24 24" width="21" fill="currentColor" aria-hidden="true">
+            <path d="M2 6q0-2 2-2h16q2 0 2 2v1L12 13 2 7zm0 3 10 6 10-6v9q0 2-2 2H4q-2 0-2-2z" />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <dialog aria-labelledby="detail-title" data-lenis-prevent>
+      <button class="circle close" aria-label="Close project" autofocus>
+        <X size={22} />
+      </button>
+      <div class="dialog-scroll"></div>
+    </dialog>
+    <script>
+      import '../scripts/site'
+    </script>
+  </body>
+</html>

@@ -102,7 +102,7 @@
       "category": "android",
       "type": "Health Tech",
       "description": "Health consultation app for patients to connect with doctors.",
-      "url": "https://play.google.com/store/apps/details?id=com.lekasehat.user",
+      "url": null,
       "tags": [
         "Android",
         "Health"
@@ -120,7 +120,7 @@
       "category": "android",
       "type": "Health Tech",
       "description": "Application for doctors to manage consultations and patients.",
-      "url": "https://play.google.com/store/apps/details?id=com.lekasehat.doctor",
+      "url": null,
       "tags": [
         "Android",
         "Health"
@@ -138,7 +138,7 @@
       "category": "android",
       "type": "Health Tech",
       "description": "Pharmacy management application connected to Lekasehat ecosystem.",
-      "url": "https://play.google.com/store/apps/details?id=com.lekasehat.pharmacy",
+      "url": null,
       "tags": [
         "Android",
         "Health"

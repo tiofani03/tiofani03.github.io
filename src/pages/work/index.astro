@@ -1,0 +1,88 @@
+---
+import Layout from '../../components/Layout.astro'
+import GalleryCover from '../../components/GalleryCover.astro'
+import { work, pathFor, categories } from '../../data/work'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import ArrowLeft from '@lucide/astro/icons/arrow-left'
+import Move from '@lucide/astro/icons/move'
+import Grid from '@lucide/astro/icons/layout-grid'
+import List from '@lucide/astro/icons/list'
+import Plus from '@lucide/astro/icons/plus'
+import Minus from '@lucide/astro/icons/minus'
+import Focus from '@lucide/astro/icons/scan'
+import '../../styles/gallery.css'
+
+---
+
+<Layout title="All projects">
+  <div class="shell archive" data-archive>
+    <div class="gallery-tools" hidden>
+      <div class="modes glass" role="group" aria-label="Project view">
+        <button data-mode="gallery" aria-label="Gallery" title="Gallery">
+          <Grid size={18} />
+          <span>Gallery</span>
+        </button>
+        <button data-mode="list" aria-label="List" title="List">
+          <List size={20} />
+          <span>List</span>
+        </button>
+      </div>
+      <div class="zoom glass" role="group" aria-label="Gallery zoom">
+        <button data-zoom="out" aria-label="Zoom out" title="Zoom out">
+          <Minus size={18} />
+        </button>
+        <button data-zoom="reset" aria-label="Reset gallery" title="Reset zoom and position">
+          100%
+        </button>
+        <button data-zoom="in" aria-label="Zoom in" title="Zoom in">
+          <Plus size={18} />
+        </button>
+        <button data-zoom="fit" aria-label="Fit all projects" title="Fit all projects">
+          <Focus size={19} />
+        </button>
+      </div>
+    </div>
+    <div class="viewport" aria-label="Project collection" role="region">
+      <div class="gallery-title">
+        <h1>
+          <span data-title>All projects</span>
+          <sup aria-live="polite">{work.length}</sup>
+        </h1>
+        <p>
+          <Move size={17} />
+          <span>Drag to explore · Scroll to zoom</span>
+        </p>
+      </div>
+      <div class="list">
+        {work.map((p) => (
+          <a
+            href={pathFor(p)}
+            data-project
+            data-type={p.category}
+            data-slug={p.slug}
+            draggable="false"
+            aria-label={p.title}
+          >
+            <div class="cover" aria-hidden="true">
+              <GalleryCover project={p} />
+            </div>
+            <div class="project-label">
+              <strong>{p.title}</strong>
+              <span class="tech">{p.tags.join(' · ')}</span>
+              <span class="industry">{p.type}</span>
+              <span class="platform">{categories[p.category as keyof typeof categories]}</span>
+              <ArrowUpRight size={22} />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <a href="/#work" class="pill return-work">
+      <ArrowLeft size={18} />
+      Back to selected work
+    </a>
+  </div>
+  <script>
+    import '../../scripts/gallery'
+  </script>
+</Layout>

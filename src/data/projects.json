@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "alfagift",
+    "title": "Alfagift",
+    "category": "android",
+    "type": "E-Commerce",
+    "description": "Building in-app calls with Kotlin Multiplatform",
+    "tags": ["Android", "Jetpack Compose", "Kotlin Multiplatform", "MQTT"],
+    "url": "https://play.google.com/store/apps/details?id=com.alfamart.alfagift"
+  },
+  {
+    "slug": "livin-merchant",
+    "title": "Livin’ Merchant",
+    "category": "android",
+    "type": "Fintech",
+    "description": "Moving a merchant app from Xamarin to native Kotlin",
+    "tags": ["Android", "Kotlin", "Dependency injection"],
+    "url": "https://play.google.com/store/apps/details?id=id.bmri.livinmerchant"
+  },
+  {
+    "slug": "moladin",
+    "title": "Moladin",
+    "category": "android",
+    "type": "Automotive",
+    "description": "Building Android and fullstack workflows across an automotive platform",
+    "tags": ["Android", "Fullstack", "React", "NestJS"],
+    "url": "https://play.google.com/store/apps/details?id=com.moladin.moladinagent",
+    "related": [
+      {
+        "title": "Moladin Internal",
+        "category": "android",
+        "description": "Internal operational application for Moladin.",
+        "tags": ["Android", "Internal"],
+        "url": "https://play.google.com/store/apps/details?id=com.moladin.mofi"
+      },
+      {
+        "title": "MOFI Internal",
+        "category": "android",
+        "description": "MOFI Internal operational application.",
+        "tags": ["Android", "Internal"],
+        "url": "https://play.google.com/store/apps/details?id=com.moladingroup.MOFIInternal"
+      },
+      {
+        "title": "MOFI Finance Dashboard",
+        "category": "web",
+        "description": "Web-based finance dashboard for MOFI operations.",
+        "tags": ["Web App", "Internal"],
+        "url": "https://moladinfinance.com/"
+      },
+      {
+        "title": "AFA Calculator",
+        "category": "web",
+        "description": "Web application for calculating AFA metrics.",
+        "tags": ["Web App", "Internal"],
+        "url": "https://moladin.com/"
+      }
+    ]
+  },
+  {
+    "slug": "lekasehat",
+    "title": "Lekasehat",
+    "category": "android",
+    "type": "Health Tech",
+    "description": "Connecting patients, doctors and pharmacies",
+    "tags": ["Android", "Health"],
+    "url": null,
+    "related": [
+      {
+        "title": "Lekasehat Dokter",
+        "category": "android",
+        "description": "Application for doctors to manage consultations and patients.",
+        "tags": ["Android", "Health"],
+        "url": null
+      },
+      {
+        "title": "Lekasehat Apotek",
+        "category": "android",
+        "description": "Pharmacy management application connected to Lekasehat ecosystem.",
+        "tags": ["Android", "Health"],
+        "url": null
+      }
+    ]
+  },
+  {
+    "slug": "inovasi-desa",
+    "title": "Inovasi Desa",
+    "category": "android",
+    "type": "Public Service",
+    "description": "Public innovation discovery and management platform.",
+    "tags": ["Android", "Public service"],
+    "url": "https://play.google.com/store/apps/details?id=com.id.inovasidesa",
+    "art": "/inovasi-desa.webp"
+  },
+  {
+    "slug": "sidoremi",
+    "title": "SiDoremi",
+    "category": "android",
+    "type": "Client Project · Health Community",
+    "description": "Blood donor matching app connecting Thalassemia families with donors across dual-role Android workflows.",
+    "tags": ["Android", "Kotlin", "Clean Architecture", "Firebase"],
+    "url": null
+  },
+  {
+    "slug": "nontonterus",
+    "title": "NontonTerus",
+    "category": "android",
+    "type": "Entertainment",
+    "description": "Modern movie discovery app powered by TMDB with Jetpack Compose, MVI and Paging 3.",
+    "tags": ["Android", "Jetpack Compose", "MVI", "TMDB"],
+    "url": "https://github.com/tiofani03/nontonTerus"
+  },
+  {
+    "slug": "vainglory-app",
+    "title": "Vainglory KMP",
+    "category": "android",
+    "type": "Gaming · KMP",
+    "description": "Halcyon Fold hero companion built with Compose Multiplatform and a custom Ktor API.",
+    "tags": ["KMP", "Compose Multiplatform", "Ktor", "Gaming"],
+    "url": "https://github.com/tiofani03/vainglory-kmm",
+    "related": [
+      {
+        "title": "Vainglory Backend",
+        "category": "backend",
+        "description": "Custom Kotlin + Ktor REST API powering heroes and news catalogs.",
+        "tags": ["Ktor", "Koin", "Docker"],
+        "url": "https://github.com/tiofani03/vaingloryApp-Backend"
+      },
+      {
+        "title": "Vainglory Android",
+        "category": "android",
+        "description": "Original Jetpack Compose, Paging 3, Room & Hilt Android companion.",
+        "tags": ["Android", "Jetpack Compose", "Paging 3"],
+        "url": "https://github.com/tiofani03/vaingloryApp-Android"
+      }
+    ]
+  },
+  {
+    "slug": "pokedata",
+    "title": "PokeData",
+    "category": "android",
+    "type": "Personal Project",
+    "description": "Modern Pokédex built with Jetpack Compose, MVI architecture, Paging 3 and dynamic themes.",
+    "tags": ["Android", "Jetpack Compose", "MVI", "Paging 3"],
+    "url": "https://github.com/tiofani03/PokeData"
+  },
+  {
+    "slug": "railin",
+    "title": "Railin",
+    "category": "web",
+    "type": "Personal Project · Web",
+    "description": "Interactive Java railway map estimating 2,089 GAPEKA 2026 train journeys along OSM rail geometry.",
+    "tags": ["Web App", "Astro", "TypeScript", "Leaflet"],
+    "url": "https://railin.my.id/"
+  },
+  {
+    "slug": "safekamu",
+    "title": "SafeKamu Pro",
+    "category": "android",
+    "type": "Client Project · K3 Safety",
+    "description": "Offline-ready field safety inspection platform built with Jetpack Compose, Go Fiber, and React.",
+    "tags": ["Android", "Jetpack Compose", "Go Fiber", "React"],
+    "url": "https://play.google.com/store/apps/details?id=id.kodingna.safekamu_pro"
+  },
+  {
+    "slug": "fintrack",
+    "title": "Fintrack",
+    "category": "android",
+    "type": "Personal Finance",
+    "description": "Full-stack work on an offline-first money tracker, its Go backend and React admin console.",
+    "tags": ["Android", "Jetpack Compose", "Go", "PostgreSQL", "React"],
+    "url": "https://play.google.com/store/apps/details?id=id.kodingna.fintrack"
+  },
+  {
+    "slug": "qurandaily",
+    "title": "QuranDaily",
+    "category": "android",
+    "type": "Personal Project · KMP",
+    "description": "Calm Kotlin Multiplatform Quran reader with Kemenag tafsir, prayer schedules, live Qibla compass, and digital tasbih.",
+    "tags": ["KMP", "Compose Multiplatform", "Room", "Glance"],
+    "url": "https://play.google.com/store/apps/details?id=id.exlm.quranapp"
+  },
+  {
+    "slug": "localflow",
+    "title": "Locaflow",
+    "category": "web",
+    "type": "Personal Project · OTA Localization",
+    "description": "Self-hostable OTA mobile localization platform with Next.js dashboard, AI translation, and native Android & iOS SDKs.",
+    "tags": ["Next.js", "Android SDK", "iOS SDK", "Prisma"],
+    "url": "https://github.com/tiofani03/localflow-android",
+    "related": [
+      {
+        "title": "Locaflow Android SDK",
+        "category": "android",
+        "description": "Lightweight Kotlin SDK with OTA sync, offline caching, and Jetpack Compose support.",
+        "tags": ["Kotlin", "Jetpack Compose", "JitPack"],
+        "url": "https://github.com/tiofani03/localflow-android"
+      },
+      {
+        "title": "Locaflow iOS SDK",
+        "category": "ios",
+        "description": "Swift concurrency SDK with actor thread safety, NSCache, and SwiftUI helpers.",
+        "tags": ["Swift", "SwiftUI", "SPM"],
+        "url": "https://github.com/tiofani03/localflow-ios"
+      }
+    ]
+  }
+]

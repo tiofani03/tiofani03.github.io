@@ -1,0 +1,11 @@
+---
+import StatusBar from './StatusBar.astro'
+interface Props {
+  name: string
+}
+---
+
+<div class={'phone ' + Astro.props.name}>
+  <StatusBar />
+  <slot />
+</div>

@@ -1,0 +1,519 @@
+/* Reserve the text's actual height, including wrapped mobile captions. */
+#work .card:has(.featured-art) {
+  display: flex;
+  flex-direction: column;
+}
+#work .card:has(.featured-art) .caption {
+  position: static;
+  order: -1;
+  margin: var(--gap) 80px 0 var(--gap);
+  max-width: none;
+}
+@media (min-width: 1051px) {
+  #work .card:has(.featured-art):not(.moladin) .caption {
+    margin-right: calc(var(--gap) + 158px);
+  }
+}
+.card:has(.featured-art)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--cover);
+}
+:is(.card, .detail-cover, .cover > .featured-art).livin-merchant {
+  --cover: linear-gradient(115deg, #ffda60, #ffb009);
+  --cast: #7e420633;
+}
+:is(.card, .detail-cover, .cover > .featured-art).moladin {
+  --cover: linear-gradient(150deg, #092f9e, #1561e9);
+  --cast: #01185966;
+}
+:is(.card, .detail-cover, .cover > .featured-art).lekasehat {
+  --cover:
+    radial-gradient(ellipse at 69% 119%, #80efce, transparent 62%),
+    linear-gradient(149deg, #005662, #00969d 60%, #21c5b9);
+  --cast: #014f5e4f;
+  --edge-color: #b9e3e3;
+}
+.featured-art {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 var(--radius) var(--radius);
+  container-type: inline-size;
+  isolation: isolate;
+  pointer-events: none;
+}
+.featured-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fc-device,
+.fc-icon,
+.fc-doctor,
+.fc-consult {
+  position: absolute;
+  background: white;
+  box-shadow:
+    0 0.32cqw #ffffff,
+    0 0.75cqw var(--edge-color),
+    0 2.5cqw 3.4cqw -0.8cqw var(--cast),
+    0 5cqw 6cqw -2cqw var(--cast);
+}
+.fc-device {
+  padding: 0.63cqw;
+  border-radius: 14% / 6.6%;
+  transform-style: preserve-3d;
+}
+.fc-device > img {
+  border-radius: 12.5% / 5.8%;
+}
+.fc-device:before {
+  content: '';
+  position: absolute;
+  top: 3%;
+  left: 48.5%;
+  width: 3%;
+  aspect-ratio: 1;
+  background: #101420;
+  border-radius: 100%;
+}
+.fc-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 28%;
+}
+.fc-icon svg {
+  width: 64%;
+  height: auto;
+}
+.card:is(.livin-merchant, .moladin) .caption p {
+  text-wrap: balance;
+}
+/* Keep the two merchant screens on the same plane. */
+.fc-handset {
+  position: absolute;
+  transform-style: preserve-3d;
+  padding: 0.72cqw;
+  background: linear-gradient(120deg, #fff 0%, #fff 48%, #f3eee6);
+  border-radius: 13% / 6%;
+  box-shadow:
+    0 0.18cqw 0.2cqw #fffc inset,
+    -0.18cqw 0.35cqw #f6ecde,
+    -0.38cqw 0.7cqw #c7b9ad,
+    -0.6cqw 2cqw 2.3cqw -0.7cqw var(--cast),
+    -1.2cqw 4.2cqw 5cqw -1cqw var(--cast);
+}
+.fc-handset::after {
+  content: '';
+  position: absolute;
+  width: 2.8%;
+  aspect-ratio: 1;
+  top: 3.15%;
+  left: 48.6%;
+  border-radius: 50%;
+  background: #171928;
+}
+.livin-merchant .fc-handset {
+  width: 34%;
+  transform: perspective(130cqw) rotateX(21deg) rotateY(5deg) rotate(-14deg);
+}
+.fc-handset > img {
+  border-radius: 11.5% / 5.3%;
+}
+.fc-dashboard {
+  left: 18%;
+  top: 1%;
+}
+.fc-ordering {
+  left: 57%;
+  top: 15%;
+}
+.fc-agent {
+  width: 64%;
+  left: 14%;
+  top: 8%;
+  padding: 1.35cqw;
+  border-radius: 13% / 7%;
+  transform: perspective(180cqw) rotateX(12deg) rotateY(-9deg) rotate(10deg);
+  background: linear-gradient(117deg, #e5edff, #fff 36%, #cadaf0);
+  box-shadow:
+    0.25cqw 0.4cqw #cad9ee,
+    0.62cqw 0.93cqw #96b2d6,
+    1.2cqw 3.4cqw 4cqw -0.8cqw var(--cast),
+    3cqw 8cqw 12cqw -2cqw var(--cast);
+}
+.fc-agent-screen {
+  position: relative;
+  transform-style: preserve-3d;
+  margin-top: 5cqw;
+}
+.fc-agent-screen > img {
+  border-radius: 0 0 11.5% 11.5% / 0 0 6% 6%;
+}
+.fc-agent-screen::before {
+  content: '';
+  position: absolute;
+  inset: -5.1cqw 0 100%;
+  border-radius: 7cqw 7cqw 0 0;
+  background: linear-gradient(105deg, #fff, #dcf7ff);
+}
+.fc-agent::after {
+  top: 2.6%;
+}
+.fc-financing {
+  position: absolute;
+  inset: 27% 0 46%;
+  overflow: hidden;
+  border-radius: 3cqw;
+  transform: translateZ(11cqw);
+  box-shadow:
+    0 0.65cqw #e0eaff,
+    0 2cqw 4cqw -0.6cqw #15368240;
+}
+.fc-financing img {
+  transform: translateY(-27%);
+}
+/* Lekasehat */
+.fc-pulse {
+  position: absolute;
+  width: 100%;
+  top: 20%;
+  height: 61%;
+  stroke: #8affef54;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.fc-pulse path:last-child {
+  stroke: #cefff3;
+  stroke-width: 3;
+  stroke-dasharray: 9 91;
+}
+.lekasehat .fc-device {
+  width: 29%;
+  top: 0;
+  left: 37%;
+  transform: perspective(100cqw) rotateX(21deg) rotateY(-10deg) rotate(14deg);
+}
+.fc-consult {
+  inset: 18.7% 5% 61.8%;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+  transform: translateY(10%) translateZ(4cqw);
+}
+.fc-consult img {
+  width: 107.9%;
+  margin: -41.7% 0 0 -3.95%;
+}
+.fc-doctor {
+  width: 24%;
+  left: 15%;
+  top: 38%;
+  aspect-ratio: 640/190;
+  border-radius: 1.5cqw;
+  overflow: hidden;
+  transform: perspective(95cqw) rotateY(15deg) rotateX(12deg) rotate(-7deg);
+}
+.fc-doctor img {
+  transform: translateY(-8.3%);
+}
+.lekasehat .fc-icon {
+  width: 11%;
+  top: 30%;
+  left: 72%;
+  color: white;
+  --edge-color: #b92248;
+  border: 0.25cqw solid #ff9a9f;
+  background: linear-gradient(140deg, #ff8995, #ff385d 76%);
+  transform: perspective(80cqw) rotateY(-21deg) rotateX(15deg) rotate(12deg);
+}
+@media (max-width: 1050px) {
+  .livin-merchant .fc-handset {
+    width: 38%;
+  }
+  .fc-dashboard {
+    left: 11.5%;
+    top: 2%;
+  }
+  .fc-ordering {
+    left: 55%;
+    top: 17%;
+  }
+  .fc-agent {
+    width: 61%;
+    left: 16%;
+    top: 7%;
+  }
+}
+@media (max-width: 767px) {
+  .lekasehat .fc-device {
+    width: 45%;
+    left: 30%;
+  }
+  .lekasehat .fc-icon {
+    width: 16%;
+    left: 77%;
+    top: 20%;
+  }
+  .fc-doctor {
+    width: 36%;
+    left: 6%;
+    top: 55%;
+    border-radius: 2.2cqw;
+  }
+  .fc-consult {
+    border-radius: 2cqw;
+  }
+}
+/* The case studies give the same app screens more room than the homepage cards. */
+.detail-cover {
+  aspect-ratio: 2.33;
+  border-radius: 0;
+  background: var(--cover);
+}
+.fc-headline {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 7%;
+  translate: 0 -50%;
+  font-size: clamp(26px, 5.35cqw, 90px);
+  font-weight: 760;
+  line-height: 0.99;
+  letter-spacing: -0.066em;
+  color: #271905;
+}
+.moladin .fc-headline {
+  color: #fff;
+}
+.detail-cover.livin-merchant .fc-handset {
+  width: 26%;
+}
+.detail-cover .fc-dashboard {
+  left: 47%;
+  top: 9%;
+}
+.detail-cover .fc-ordering {
+  left: 72%;
+  top: 20%;
+}
+.detail-cover .fc-internal {
+  width: 23%;
+  left: 69%;
+  top: 19%;
+  transform: perspective(120cqw) rotateX(17deg) rotateY(-10deg) rotate(15deg);
+}
+.detail-cover .fc-agent {
+  width: 26%;
+  left: 48%;
+  top: 11%;
+  z-index: 1;
+  padding: 0.72cqw;
+}
+.detail-cover .fc-agent-screen {
+  margin-top: 2cqw;
+}
+.detail-cover .fc-agent-screen::before {
+  inset-block-start: -2.1cqw;
+  border-radius: 3cqw 3cqw 0 0;
+}
+.detail-cover .fc-financing {
+  transform: translateZ(5cqw);
+  border-radius: 1.25cqw;
+}
+.detail-cover.lekasehat .fc-device {
+  top: 8%;
+}
+.detail-cover .fc-doctor {
+  top: 42%;
+}
+.detail-cover.lekasehat .fc-icon {
+  top: 34%;
+}
+@container (max-width: 780px) {
+  .detail-cover {
+    aspect-ratio: 1.6;
+  }
+  .detail-cover.livin-merchant .fc-handset {
+    width: 27%;
+  }
+  .detail-cover .fc-dashboard {
+    left: 46%;
+  }
+  .detail-cover .fc-ordering {
+    left: 73%;
+  }
+  .detail-cover .fc-agent {
+    width: 28%;
+    left: 46%;
+  }
+  .detail-cover .fc-internal {
+    width: 25%;
+    left: 69%;
+  }
+  .detail-cover.lekasehat .fc-device {
+    width: 40%;
+    left: 32%;
+  }
+  .detail-cover .fc-doctor {
+    width: 31%;
+    left: 6%;
+  }
+  .detail-cover.lekasehat .fc-icon {
+    left: 77%;
+    top: 27%;
+  }
+}
+@container (max-width: 560px) {
+  .detail-cover:is(.livin-merchant, .moladin) {
+    aspect-ratio: 1.28;
+  }
+  .fc-headline {
+    top: 11%;
+    left: 8%;
+    translate: none;
+    font-size: 8.6cqw;
+  }
+  .detail-cover.livin-merchant .fc-handset {
+    width: 36%;
+  }
+  .detail-cover .fc-dashboard {
+    left: 16%;
+    top: 44%;
+  }
+  .detail-cover .fc-ordering {
+    left: 56%;
+    top: 52%;
+  }
+  .detail-cover .fc-agent {
+    width: 39%;
+    left: 18%;
+    top: 44%;
+  }
+  .detail-cover .fc-internal {
+    width: 35%;
+    left: 55%;
+    top: 53%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .featured-art {
+    --arrive: 0.8s cubic-bezier(0.21, 0.84, 0.27, 1.07) backwards;
+  }
+  .detail-cover :is(.fc-handset, .fc-device),
+  .entered .fc-handset,
+  .entered .fc-device {
+    animation: fc-reveal var(--arrive);
+  }
+  .detail-cover :is(.fc-icon, .fc-doctor),
+  .entered .fc-icon,
+  .entered .fc-doctor {
+    animation: fc-pop var(--arrive);
+    animation-delay: 0.36s;
+  }
+  .detail-cover :is(.fc-financing, .fc-consult),
+  .entered .fc-financing,
+  .entered .fc-consult {
+    animation: fc-lift var(--arrive);
+    animation-delay: 0.38s;
+  }
+  .detail-cover :is(.fc-ordering, .fc-internal),
+  .entered .fc-ordering {
+    animation-delay: 0.12s;
+  }
+  .entered .fc-pulse path:last-child {
+    animation: fc-scan 3.5s linear infinite;
+  }
+  .lekasehat .entered .fc-icon svg {
+    animation: fc-beat 1.75s 0.5s ease infinite;
+  }
+  .detail-cover .fc-pulse path:last-child {
+    animation: fc-scan 3.5s linear 2 both;
+  }
+  .detail-cover .fc-icon svg {
+    animation: fc-beat 1.75s 0.5s ease 4;
+  }
+  .card .featured-art:not(.running) *,
+  body:has(dialog[open]) .card .featured-art * {
+    animation-play-state: paused !important;
+  }
+  @keyframes fc-reveal {
+    from {
+      opacity: 0;
+      translate: 0 14%;
+      rotate: -5deg;
+    }
+  }
+  @keyframes fc-pop {
+    from {
+      opacity: 0;
+      translate: 0 20%;
+      scale: 0.7;
+    }
+  }
+  @keyframes fc-lift {
+    from {
+      transform: translateZ(0);
+      box-shadow: none;
+    }
+  }
+  @keyframes fc-scan {
+    from {
+      stroke-dashoffset: 10;
+    }
+    to {
+      stroke-dashoffset: -90;
+    }
+  }
+  @keyframes fc-beat {
+    10%,
+    28% {
+      scale: 1.16;
+    }
+    0%,
+    18%,
+    40%,
+    100% {
+      scale: 1;
+    }
+  }
+  @media (hover: hover) {
+    .featured-art :is(.fc-handset, .fc-financing, .fc-device, .fc-icon, .fc-doctor, .fc-consult) {
+      transition:
+        translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+        rotate 0.6s ease,
+        scale 0.6s ease;
+    }
+    .card:hover .fc-device {
+      translate: 0 -3%;
+      rotate: 3deg;
+    }
+    .card:hover .fc-dashboard {
+      translate: 0 -2%;
+    }
+    .card:hover .fc-ordering {
+      translate: 0 -7%;
+    }
+    .card:hover .fc-agent {
+      rotate: -4deg;
+      translate: 0 -2%;
+    }
+    .card:hover .fc-financing {
+      scale: 1.09;
+    }
+    .card:hover :is(.fc-icon, .fc-doctor) {
+      translate: 0 -6%;
+      scale: 1.07;
+      rotate: -4deg;
+    }
+    .card:hover .fc-consult {
+      translate: 0 -4%;
+      scale: 1.06;
+    }
+  }
+}

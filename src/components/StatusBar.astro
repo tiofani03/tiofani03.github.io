@@ -1,0 +1,16 @@
+---
+import Wifi from '@lucide/astro/icons/wifi'
+import BatteryFull from '@lucide/astro/icons/battery-full'
+import Signal from '@lucide/astro/icons/signal'
+interface Props {
+  time?: string
+}
+const { time = '9:41' } = Astro.props
+---
+
+<div class="status">
+  {time} <i></i>
+  <Signal />
+  <Wifi />
+  <BatteryFull />
+</div>

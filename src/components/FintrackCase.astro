@@ -1,0 +1,204 @@
+---
+import type { Project } from '../data/work'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (screen: string) => '/gallery/fintrack/' + screen + '.webp'
+const screens = [
+  ['home', 'Overview'],
+  ['add-tx', 'Add a transaction'],
+  ['calendar', 'Transaction calendar'],
+  ['wallets', 'Wallets'],
+  ['stats', 'Spending by category'],
+  ['budget', 'Monthly budget'],
+]
+---
+
+<fintrack-story>
+  <div class="ft-progress-track" aria-hidden="true">
+    <div></div>
+  </div>
+  <div class="ft-hero">
+    <div class="ft-heading">
+      <p>Personal finance · Android</p>
+      <h1 id="detail-title">Fintrack</h1>
+      <p>A calendar for your money</p>
+    </div>
+    <div class="ft-scene" aria-hidden="true">
+      <div class="ft-calendar-device">
+        <img src={src('calendar')} alt="" decoding="async" />
+      </div>
+      <div class="ft-hero-spending">
+        <img src={src('stats')} alt="" decoding="async" />
+      </div>
+      <div class="ft-hero-budget">
+        <img src={src('budget')} alt="" decoding="async" />
+      </div>
+    </div>
+  </div>
+  <div class="ft-body">
+    <div class="ft-intro">
+      <h2>From the first transaction to the monthly budget</h2>
+      <p>
+        Fintrack brings transactions, shared wallets, and budgets together in one Android app. I worked
+        full-stack across the app, the backend that keeps balances in sync, and the web console used to
+        manage the service.
+      </p>
+      <dl class="ft-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Full-stack developer</dd>
+        </div>
+        <div>
+          <dt>Mobile</dt>
+          <dd>Kotlin · Jetpack Compose · Room</dd>
+        </div>
+        <div>
+          <dt>Backend and web</dt>
+          <dd>Go · PostgreSQL · React</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="ft-row ft-sharing" aria-labelledby="ft-sharing-title">
+      <div class="ft-copy">
+        <span class="ft-label">Shared wallets</span>
+        <h2 id="ft-sharing-title">One wallet for shared expenses</h2>
+        <p>
+          A household or travel group can track spending in the same wallet. The owner can invite
+          someone by email or share a time-limited invite code, then decide who can record expenses
+          and who can just follow along.
+        </p>
+        <p>
+          The Android app handles creating, joining, and viewing shared wallets. The Go API checks
+          what each member can do on that wallet.
+        </p>
+      </div>
+      <dl class="ft-sharing-roles" aria-label="Shared wallet permissions">
+        <div><dt>Owner</dt><dd>Manages the wallet and member access.</dd></div>
+        <div><dt>Editor</dt><dd>Can record and edit transactions.</dd></div>
+        <div><dt>Viewer</dt><dd>Can see balances and activity.</dd></div>
+      </dl>
+    </section>
+
+    <section class="ft-row">
+      <div class="ft-copy">
+        <span class="ft-label">Android</span>
+        <h2>Record a transaction on the spot</h2>
+        <p>
+          I built the Android flows for recording income, expenses and transfers, then gave users a
+          calendar to see when spending happened and a budget view to see how much was left. Changes are
+          saved locally with Room and synced when a connection is available.
+        </p>
+      </div>
+      <div class="ft-pair">
+        <img
+          src={src('add-tx')}
+          alt="Transaction form with amount, category and wallet"
+          width="650"
+          height="1481"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={src('calendar')}
+          alt="Calendar with daily activity and monthly totals"
+          width="650"
+          height="1481"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="ft-calendar-summary" aria-hidden="true">
+          <img src={src('calendar')} alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="ft-row ft-ledger">
+      <div class="ft-copy">
+        <span class="ft-label">Go and PostgreSQL</span>
+        <h2>Keep both sides of a transfer in sync</h2>
+        <p>
+          A transfer produces two linked ledger entries, committed together with the wallet balance
+          updates. Wallets can use different currencies, and the monthly report excludes transfers from
+          income and spending totals so moving your own money does not inflate either figure.
+        </p>
+        <p>
+          The sync API applies local edits from the app and returns server changes since the last
+          successful sync, including deleted records.
+        </p>
+      </div>
+      <div class="ft-wallet-showcase">
+        <img
+          src={src('wallets')}
+          alt="Wallet overview with total balance and individual wallet balances"
+          width="650"
+          height="1481"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="ft-wallet-balance" aria-hidden="true">
+          <img src={src('wallets')} alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="ft-admin">
+      <span class="ft-label">React and TypeScript</span>
+      <h2>Operate the app from the web</h2>
+      <p>
+        I also worked on the admin console for managing users, categories, exchange rates and app
+        settings. Operators can review activity, manage notifications and adjust configuration from the
+        console. The Android app is available on Google Play.
+      </p>
+      {project.url && (
+        <a class="pill ft-play" href={project.url} target="_blank" rel="noreferrer">
+          Google Play <ArrowUpRight size={18} />
+        </a>
+      )}
+    </section>
+  </div>
+
+  <section class="ft-gallery" aria-labelledby="ft-gallery-title">
+    <fieldset class="ft-gallery-picker">
+      <legend class="ft-sr-only">Choose a Fintrack screenshot</legend>
+      <h2 id="ft-gallery-title">Inside Fintrack</h2>
+      <div class="ft-thumbnail-grid">
+        {screens.map(([file, name], index) => (
+          <label class="ft-thumbnail">
+            <input
+              type="radio"
+              name="ft-gallery-screen"
+              value={file}
+              checked={index === 0}
+              aria-controls={'ft-screen-' + file}
+            />
+            <span class="ft-thumbnail-content">
+              <img src={src(file)} alt="" loading="lazy" decoding="async" />
+              <span>{name}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <div class="ft-gallery-stage">
+        {screens.map(([file, name]) => (
+          <figure id={'ft-screen-' + file} data-screen={file}>
+            <img
+              src={src(file)}
+              alt={name + ' screen in Fintrack'}
+              width="650"
+              height="1481"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </fieldset>
+  </section>
+  <slot />
+</fintrack-story>

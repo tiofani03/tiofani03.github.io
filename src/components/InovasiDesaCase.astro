@@ -1,0 +1,215 @@
+---
+import type { Project } from '../data/work'
+import InovasiPhone from './InovasiPhone.astro'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => '/gallery/inovasi-desa/screens/' + name + '.webp'
+const bentoCols = [
+  { speed: -28, screens: ['splash', 'onboarding_1'] },
+  { speed: 28, screens: ['onboarding_2', 'home'] },
+  { speed: -18, screens: ['category', 'detail'] },
+  { speed: 28, screens: ['replication', 'wizard'] },
+  { speed: -28, screens: ['editor', 'onboarding_3'] },
+]
+const stack = [
+  ['Kotlin & MVVM', 'Clean ViewModel state across activities & fragments'],
+  ['AndroidX Navigation', 'Structured multi-screen navigation graph'],
+  ['Retrofit & Gson', 'REST API networking & JSON serialization'],
+  ['Paging Library', 'Smooth paginated village innovation feeds'],
+  ['Material Stepper', 'Guided multi-step innovation submission wizard'],
+  ['Laser Native Editor', 'Rich-text WYSIWYG editor (H1–H3, lists, quotes)'],
+  ['Coil & uCrop', 'Fast image loading with built-in crop & pickers'],
+  ['Lottie & OTP Auth', 'Phone/OTP verification & lightweight animations'],
+]
+---
+
+<inovasi-story>
+  <div class="id-progress-track" aria-hidden="true">
+    <div class="id-progress-fill"></div>
+  </div>
+
+  <div class="prose id-story">
+    <section class="id-apple-hero">
+      <div class="id-apple-head">
+        <span class="id-eyebrow">Undergraduate Thesis · {project.title}</span>
+        <h1 id="detail-title">Sharing village innovations{'\n'}for community replication</h1>
+        <p>
+          Built as my undergraduate thesis (Skripsi) in Android Kotlin—connecting village innovators,
+          managers (<em>Pengelola</em>), and citizens so proven rural initiatives can be documented,
+          discussed, and replicated across communities.
+        </p>
+        <div class="id-kpi-row" aria-label="Thesis platform highlights">
+          <div class="id-kpi"><i class="id-dot-coral"></i><strong>46</strong><span>Inovasi</span></div>
+          <div class="id-kpi"><i class="id-dot-blue"></i><strong>20</strong><span>Pengelola</span></div>
+          <div class="id-kpi"><i class="id-dot-slate"></i><strong>47</strong><span>Pengguna</span></div>
+        </div>
+      </div>
+
+      <div class="id-apple-stage" aria-hidden="true">
+        <div class="id-apple-phones">
+          <InovasiPhone src={src('category')} class="id-stage-side" />
+          <InovasiPhone src={src('home')} class="id-stage-main" />
+          <InovasiPhone src={src('detail')} class="id-stage-side" />
+        </div>
+      </div>
+
+      <dl class="id-apple-meta" data-reveal>
+        <div>
+          <dt>Role</dt>
+          <dd>Undergraduate Thesis · Solo Android</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Android · Kotlin &amp; MVVM</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Discovery · Replication · Publishing</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="id-band" data-reveal>
+      <Sparkles aria-hidden="true" />
+      <h2>Built to help rural communities discover and replicate proven ideas</h2>
+      <p>
+        Combining live innovation metrics, category exploration, guided multi-step publishing, and
+        structured community discussions in one accessible Android experience.
+      </p>
+    </section>
+
+    <section class="id-row">
+      <div data-reveal>
+        <span class="id-eyebrow">01 / Discovery &amp; Categories</span>
+        <h3>Connecting innovators and citizens on one dashboard</h3>
+        <p>
+          The Home dashboard surfaces live ecosystem counters—innovations, verified managers, and
+          active users—alongside illustrated categories and quick search powered by Material
+          SearchView.
+        </p>
+        <p>
+          Browsing by category (such as village infrastructure) streams paginated cards cleanly via
+          Android Paging and Coil image loading.
+        </p>
+      </div>
+      <div class="id-pair-showcase" data-reveal>
+        <InovasiPhone src={src('home')} alt="Inovasi Desa home dashboard" lazy />
+        <InovasiPhone src={src('category')} class="id-secondary" lazy ariaHidden />
+      </div>
+    </section>
+
+    <section class="id-row id-arch">
+      <div data-reveal>
+        <span class="id-eyebrow">02 / Story, Rating &amp; Replication</span>
+        <h3>Structured stories, ratings, and replication feedback</h3>
+        <p>
+          Each innovation page presents hero photography, engagement metrics, community ratings, and
+          tabbed views separating the full story, contributors, and replication discussions.
+        </p>
+        <p>
+          Village managers and residents can rate impact and start discussions directly under the{' '}
+          <code>Replikasi</code> tab to adapt ideas to their own village.
+        </p>
+      </div>
+      <div class="id-scene" data-reveal>
+        <div class="id-plane">
+          <InovasiPhone src={src('onboarding_3')} class="id-side-left" lazy ariaHidden />
+          <InovasiPhone src={src('detail')} alt="Inovasi Desa detail screen" class="id-featured" lazy />
+          <InovasiPhone src={src('replication')} class="id-side-right" lazy ariaHidden />
+        </div>
+      </div>
+    </section>
+
+    <section class="id-row">
+      <div data-reveal>
+        <span class="id-eyebrow">03 / Multi-step Publisher &amp; WYSIWYG Editor</span>
+        <h3>Guided submission wizard with rich-text storytelling</h3>
+        <p>
+          Publishing a new village innovation is broken into a clear Material Stepper workflow
+          covering innovator details, cropped media via <code>uCrop</code>, supporting documents, and
+          video links.
+        </p>
+        <p>
+          A built-in WYSIWYG mobile editor (<code>H1–H3</code>, bold, italic, quotes, and lists)
+          lets managers write well-structured stories right from their phone.
+        </p>
+      </div>
+      <div class="id-pair-art" data-reveal>
+        <InovasiPhone src={src('wizard')} alt="Inovasi Desa multi-step wizard" lazy />
+        <InovasiPhone src={src('editor')} alt="Inovasi Desa rich-text story editor" lazy />
+      </div>
+    </section>
+
+    <section class="id-stack" data-reveal aria-label="Tech stack">
+      <div class="id-stack-head">
+        <div>
+          <span class="id-eyebrow">Thesis Architecture</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="id-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the app</h2>
+      <p>Ten screens spanning onboarding, discovery, detail views, and the publishing workflow.</p>
+    </section>
+
+    <section class="id-bento-gallery" data-reveal aria-label="Inovasi Desa screen gallery">
+      {bentoCols.map((col) => (
+        <div class="id-bento-col" data-bento-col data-speed={col.speed}>
+          {col.screens.map((file) => (
+            <img class="id-bento-shot" decoding="async" src={src(file)} alt="" loading="lazy" />
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <section class="id-reflection" data-reveal>
+      <h3>Thesis reflection</h3>
+      <div>
+        <p>
+          Building Inovasi Desa from scratch for my undergraduate thesis taught me how to design
+          multi-role Android flows—from OTP verification and Paging feeds to rich-text editing and
+          guided multi-step uploads.
+        </p>
+        <p>
+          The Android repository is open on GitHub, and the published release is available on Google
+          Play.
+        </p>
+        <div class="id-actions">
+          <a
+            class="pill"
+            href="https://github.com/tiofani03/InovasiDesa_reborn"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub <ArrowUpRight size={18} />
+          </a>
+          {project.url && (
+            <a class="pill id-play" href={project.url} target="_blank" rel="noreferrer">
+              Google Play <ArrowUpRight size={18} />
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+    <slot />
+  </div>
+</inovasi-story>

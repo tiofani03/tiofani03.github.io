@@ -1,0 +1,202 @@
+---
+import FeaturedArt from './FeaturedArt.astro'
+import { stories, type Project } from '../data/work'
+import profile from '../data/profile.json'
+import Store from '@lucide/astro/icons/store'
+import Layers from '@lucide/astro/icons/layers'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const { title, period } = stories[project.slug]
+const job = profile.experience.find((item) => item.slug === project.slug)!
+const src = (name: string) => '/gallery/livin-merchant/screens/' + name + '.webp'
+const allScreens = [
+  'splash_screen',
+  'homepage',
+  'profile',
+  'laporan_penjualan',
+  'laporan_performa_outlet',
+  'detail_pendapatan',
+  'ordering_homepage',
+  'ordering_detail_produk',
+  'ordering_keranjang',
+]
+---
+
+<livin-story>
+  <div class="lm-progress" aria-hidden="true"></div>
+  <FeaturedArt project={project} detail />
+  <div class="prose lm-story">
+    <div class="lm-intro">
+      <span class="lm-eyebrow">Case study · {project.title}</span>
+      <h1 id="detail-title">{title.replace(' for ', ' for\n')}</h1>
+      <p>
+        Through Diksha Teknologi, I joined the Android team on Bank Mandiri’s merchant platform—shipping
+        features like EcoHub while laying the native Kotlin architecture, security and release foundations.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Company</dt>
+          <dd>{job.company}</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>{job.role}</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd>{period}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="lm-band" data-reveal>
+      <Store aria-hidden="true" />
+      <h2>From daily sales to wholesale restocking</h2>
+      <p>
+        How Livin’ Merchant supports store owners across payments, outlet analytics and B2B wholesale
+        ordering—and the engineering work behind keeping it fast and reliable.
+      </p>
+    </section>
+
+    <section class="lm-row">
+      <div data-reveal>
+        <span class="lm-eyebrow">01 / Merchant Home &amp; EcoHub</span>
+        <h3>Leading delivery and daily operations</h3>
+        <p>
+          Working as both an individual engineer and sublead, I led a team of three developers to deliver
+          the EcoHub feature in under two months. I reported progress to the Android Team Lead and
+          coordinated across disciplines.
+        </p>
+        <p>
+          When ideal implementations met timeline or platform constraints, I worked closely with Product
+          and QA to find practical workarounds without compromising quality.
+        </p>
+      </div>
+      <div class="lm-home-showcase" data-reveal>
+        <div class="lm-device">
+          <img
+            decoding="async"
+            loading="lazy"
+            src={src('homepage')}
+            alt="Livin’ Merchant home dashboard with today’s revenue, quick actions and recent transactions"
+          />
+        </div>
+        <div class="lm-revenue-float" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('homepage')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="lm-row lm-reports">
+      <div data-reveal>
+        <span class="lm-eyebrow">02 / Reports &amp; Architecture</span>
+        <h3>Modernizing the engineering foundation</h3>
+        <p>
+          To help the team move faster without one-off implementations, I established Android coding
+          standards, design patterns, architecture conventions and dependency-injection setup across the
+          codebase.
+        </p>
+        <p>
+          I also researched how Kotlin and Java SDKs could interoperate inside Xamarin, documented SDK
+          usage and changelogs on Confluence, and collaborated with DevOps on CI/CD improvements.
+        </p>
+      </div>
+      <div class="lm-scene" data-reveal>
+        <div class="lm-plane">
+          <img decoding="async" src={src('laporan_penjualan')} alt="" loading="lazy" />
+          <div class="lm-featured">
+            <img
+              decoding="async"
+              src={src('laporan_performa_outlet')}
+              alt="Outlet performance chart and sales metrics in Livin’ Merchant"
+            />
+            <div class="lm-raised" aria-hidden="true">
+              <img decoding="async" src={src('laporan_performa_outlet')} alt="" />
+            </div>
+            <div class="lm-raised-kpi" aria-hidden="true">
+              <img decoding="async" src={src('laporan_performa_outlet')} alt="" />
+            </div>
+          </div>
+          <img decoding="async" src={src('detail_pendapatan')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="lm-row">
+      <div data-reveal>
+        <span class="lm-eyebrow">03 / B2B Ordering, Performance &amp; Security</span>
+        <h3>Scaling wholesale flows safely</h3>
+        <p>
+          Beyond merchant reporting and wholesale restocking flows, I profiled memory leaks to trim
+          unnecessary usage and automated build-time asset compression to reduce the application size by
+          20%.
+        </p>
+        <p>
+          I also ran reverse-engineering checks and Burp Suite tests to uncover security weaknesses,
+          supported routine PR reviews via Bitbucket and Azure DevOps, and mentored junior developers.
+        </p>
+      </div>
+      <div class="lm-pair-art" data-reveal>
+        <div class="lm-device">
+          <img
+            decoding="async"
+            src={src('ordering_homepage')}
+            alt="Wholesale ordering marketplace home in Livin’ Merchant"
+            loading="lazy"
+          />
+        </div>
+        <div class="lm-device">
+          <img
+            decoding="async"
+            src={src('ordering_detail_produk')}
+            alt="Wholesale product detail with tiered carton pricing"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="lm-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the app</h2>
+      <p>
+        All key screens across merchant operations, analytics and wholesale ordering.
+      </p>
+    </section>
+
+    <section class="lm-marquee" data-reveal aria-label="Livin’ Merchant screen gallery">
+      <div class="lm-track" data-parallax-track>
+        {allScreens.map((file) => (
+          <div class="lm-device">
+            <img decoding="async" src={src(file)} alt="" loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="lm-reflection" data-reveal>
+      <h3>What I learned</h3>
+      <div>
+        <p>
+          Working on a financial platform at scale taught me to treat reliability, security and clear
+          architecture as product features—not technical afterthoughts.
+        </p>
+        <p>
+          Clear conventions, automated size and quality checks, and steady mentoring let a growing team
+          ship faster with confidence.
+        </p>
+        <small>Illustrative sample data is shown in the screenshots.</small>
+        {project.url && (
+          <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+            Google Play <ArrowUpRight size={18} />
+          </a>
+        )}
+      </div>
+    </section>
+    <slot />
+  </div>
+</livin-story>

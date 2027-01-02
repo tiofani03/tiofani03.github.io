@@ -1,0 +1,162 @@
+---
+import type { Project } from '../data/work'
+import Phone from './Phone.astro'
+import Bell from '@lucide/astro/icons/bell'
+import Cart from '@lucide/astro/icons/shopping-cart'
+import Search from '@lucide/astro/icons/search'
+import Scan from '@lucide/astro/icons/scan-line'
+import Gift from '@lucide/astro/icons/gift'
+import User from '@lucide/astro/icons/user-round'
+import CircleCheck from '@lucide/astro/icons/circle-check'
+import Wallet from '@lucide/astro/icons/wallet'
+import Cross from '@lucide/astro/icons/cross'
+interface Props {
+  project: Project
+}
+const { slug, art } = Astro.props.project
+const qr = Array.from({ length: 25 * 25 }, (_, i) => [i % 25, Math.floor(i / 25)]).filter(
+  ([x, y]) =>
+    !((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16)) &&
+    Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 > 0.5,
+)
+---
+
+<div class={'art ' + slug} aria-hidden="true">
+  {slug === 'alfagift' && (
+    <div class="devices">
+      <Phone name="shop">
+        <div class="shop-nav">
+          <span>
+            <Search /> Cari di Alfagift
+          </span>
+          <Bell />
+          <Cart />
+        </div>
+        <div class="sale">
+          Belanja
+          <br />
+          Hemat!<small>Diskon hingga</small>
+          <b>50%</b>
+          <img width="520" height="520" src="/basket.webp" alt="" />
+        </div>
+        <div class="quick">
+          <span>
+            <Wallet />
+            Saldo
+          </span>
+          <span>
+            <Gift />
+            Voucher
+          </span>
+          <span>
+            <Scan />
+            Scan
+          </span>
+        </div>
+        <b>Pilihan hari ini</b>
+      </Phone>
+      <Phone name="login">
+        <div class="alfa-logo">
+          <i>
+            Alfa<span>gift</span>
+          </i>
+        </div>
+        <div class="signin">
+          <b>Selamat datang!</b>
+          <small>Masuk atau daftar untuk mulai belanja</small>
+          <div class="field-label">Nomor HP atau email</div>
+          <div class="field">
+            <User />
+            <span>tio@example.com</span>
+          </div>
+          <div class="primary">Lanjutkan</div>
+        </div>
+        <div class="success">
+          <CircleCheck />
+          <b>Berhasil masuk!</b>
+          <small>Selamat berbelanja, Tio.</small>
+        </div>
+      </Phone>
+      <Phone name="member">
+        <b>Kartu Member</b>
+        <div class="pass">
+          <svg viewBox="-2 -2 29 29" shape-rendering="crispEdges">
+            {qr.map(([x, y]) => (
+              <rect x={x} y={y} width="1" height="1" />
+            ))}
+            {[
+              [0, 0],
+              [18, 0],
+              [0, 18],
+            ].map(([x, y]) => (
+              <g transform={'translate(' + x + ' ' + y + ')'}>
+                <path fill-rule="evenodd" d="M0 0H7V7H0ZM1 1H6V6H1ZM2 2H5V5H2Z" />
+              </g>
+            ))}
+          </svg>
+          <small>1234 5678 9012</small>
+        </div>
+        <div class="points">
+          <Gift /> A-Poin <b>2.500</b>
+        </div>
+      </Phone>
+    </div>
+  )}
+  {slug === 'livin-merchant' && (
+    <div class="livin-iso">
+      <div class="livin-iso-plane">
+        <img
+          class="iso-side iso-left"
+          src="/gallery/livin-merchant/screens/laporan_performa_outlet.webp"
+          alt=""
+          loading="lazy"
+        />
+        <div class="iso-center">
+          <img
+            src="/gallery/livin-merchant/screens/homepage.webp"
+            alt="Livin’ Merchant home dashboard"
+            loading="lazy"
+          />
+          <div class="livin-iso-raised">
+            <img src="/gallery/livin-merchant/screens/homepage.webp" alt="" loading="lazy" />
+          </div>
+        </div>
+        <img
+          class="iso-side iso-right"
+          src="/gallery/livin-merchant/screens/ordering_homepage.webp"
+          alt=""
+          loading="lazy"
+        />
+      </div>
+    </div>
+  )}
+  {slug === 'moladin' && (
+    <div class="auto">
+      <strong>Moladin</strong>
+      <div class="auto-screens">
+        <figure class="auto-phone auto-phone-back">
+          <img src="/gallery/moladin/screens/internal_home.webp" alt="" loading="lazy" />
+        </figure>
+        <figure class="auto-phone auto-phone-front">
+          <img src="/gallery/moladin/screens/agent_home.webp" alt="Moladin Agen home screen" loading="lazy" />
+        </figure>
+      </div>
+      <img class="auto-car" src="/car.webp" alt="" width="980" height="490" loading="lazy" />
+    </div>
+  )}
+  {slug === 'lekasehat' && (
+    <div class="lekasehat-stack">
+      <figure class="lekasehat-screen screen-user">
+        <img src="/gallery/lekasehat/screens/home_cover.webp" alt="Lekasehat User home screen" loading="lazy" />
+      </figure>
+      <figure class="lekasehat-screen screen-doctor">
+        <img src="/gallery/lekasehat/screens/doctor_list.webp" alt="Lekasehat Doctor specialties screen" loading="lazy" />
+      </figure>
+      <figure class="lekasehat-screen screen-pharmacy">
+        <img src="/gallery/lekasehat/screens/apotek_home.webp" alt="Lekasehat Pharmacy bidding screen" loading="lazy" />
+      </figure>
+      <span class="lekasehat-mark"><Cross /></span>
+    </div>
+  )}
+  {art && <img class="archived" src={art} alt="" />}
+</div>

@@ -1,0 +1,223 @@
+---
+import type { Project } from '../data/work'
+import ShieldCheck from '@lucide/astro/icons/shield-check'
+import Layers from '@lucide/astro/icons/layers'
+import Cpu from '@lucide/astro/icons/cpu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const src = (name: string) => `/gallery/safekamu/screens/${name}.webp`
+const screens = [
+  'splash',
+  'login',
+  'home',
+  'checklist',
+  'detail',
+  'history',
+  'profile',
+  'unit_picker',
+]
+const stack = [
+  ['Jetpack Compose', 'Material 3 reactive UI & smooth bottom-sheet flows'],
+  ['Voyager Navigation', 'Structured multi-screen navigation & tab flows'],
+  ['Koin DI', 'Lightweight Kotlin dependency injection across modules'],
+  ['Room & Offline Sync', 'Local checklist drafts that sync reliably in low-signal areas'],
+  ['Go Fiber v2', 'High-throughput backend rebuilt from PHP (~20 MB binary)'],
+  ['PostgreSQL & sqlx', 'Sub-millisecond raw SQL queries on 20–35 MB RAM'],
+  ['React 19 & Tailwind v4', 'Admin dashboard, form builder & regional analytics'],
+  ['Excel & RKM Reporting', 'One-click operational summaries & scheduled work exports'],
+]
+---
+
+<safekamu-story>
+  <div class="sk-progress-track" aria-hidden="true">
+    <div class="sk-progress-fill"></div>
+  </div>
+  <div class="sk-hero" aria-hidden="true">
+    <div class="sk-shield-bg">
+      <svg viewBox="0 0 120 120" fill="none">
+        <path
+          d="M60 8L104 26V58C104 85 85 107 60 114C35 107 16 85 16 58V26L60 8Z"
+          stroke="rgba(255,255,255,0.14)"
+          stroke-width="6"
+        />
+        <path d="M66 32L44 64H60L54 88L76 56H60L66 32Z" fill="rgba(245,158,11,0.18)" />
+      </svg>
+    </div>
+    <div class="sk-device sk-hero-left">
+      <img decoding="async" src={src('login')} alt="" />
+    </div>
+    <div class="sk-device sk-hero-center">
+      <img decoding="async" src={src('profile')} alt="" />
+    </div>
+    <div class="sk-device sk-hero-right">
+      <img decoding="async" src={src('checklist')} alt="" />
+    </div>
+  </div>
+
+  <div class="prose sk-story">
+    <div class="sk-intro">
+      <span class="sk-eyebrow">Client Project · {project.title}</span>
+      <h1 id="detail-title">Field safety inspections,{'\n'}built for reliability</h1>
+      <p>
+        SafeKamu Pro is an occupational safety (K3) inspection platform pairing an offline-ready
+        Jetpack Compose Android app with a lightweight Go Fiber and React management dashboard.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Platform</dt>
+          <dd>Android · Jetpack Compose</dd>
+        </div>
+        <div>
+          <dt>Backend &amp; Web</dt>
+          <dd>Go Fiber · PostgreSQL · React</dd>
+        </div>
+        <div>
+          <dt>Offline &amp; Sync</dt>
+          <dd>Room · Auto-Save · PDF</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="sk-band" data-reveal>
+      <ShieldCheck aria-hidden="true" />
+      <h2>Offline-ready checklists, instant audit trail</h2>
+      <p>
+        Built so field officers can complete multi-page inspections, attach permits and sync cleanly
+        even in low-signal operational zones.
+      </p>
+    </section>
+
+    <section class="sk-row">
+      <div data-reveal>
+        <span class="sk-eyebrow">01 / Field Capture &amp; Permits</span>
+        <h3>Multi-page forms that never lose progress</h3>
+        <p>
+          Officers pick their assigned service unit, attach PDF work permits and move across multi-step
+          checklists with automatic local draft saving via Room.
+        </p>
+        <p>
+          Even when mobile reception drops on site, every answer stays preserved locally and queues
+          safely for upload as soon as connectivity returns.
+        </p>
+      </div>
+      <div class="sk-pair-showcase" data-reveal>
+        <div class="sk-device">
+          <img decoding="async" loading="lazy" src={src('checklist')} alt="SafeKamu Pro checklist form" />
+        </div>
+        <div class="sk-device sk-secondary" aria-hidden="true">
+          <img decoding="async" loading="lazy" src={src('unit_picker')} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-row sk-arch">
+      <div data-reveal>
+        <span class="sk-eyebrow">02 / Sync &amp; Inspection History</span>
+        <h3>Clear audit trail from draft to submitted</h3>
+        <p>
+          A dedicated history view separates local drafts from server-verified submissions, complete
+          with timestamps, unit metadata and downloadable permit PDFs.
+        </p>
+        <p>
+          Officers can review past inspections on the go without hunting through paper logs or shared
+          spreadsheets.
+        </p>
+      </div>
+      <div class="sk-scene" data-reveal>
+        <div class="sk-plane">
+          <img class="sk-side-left" decoding="async" src={src('splash')} alt="" loading="lazy" />
+          <div class="sk-featured">
+            <img decoding="async" src={src('detail')} alt="SafeKamu Pro inspection detail view" />
+          </div>
+          <img class="sk-side-right" decoding="async" src={src('history')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-row">
+      <div data-reveal>
+        <span class="sk-eyebrow">03 / Lightweight Full-Stack Platform</span>
+        <h3>Rebuilt from PHP to a 20 MB Go Fiber service</h3>
+        <p>
+          On the server and web side, the platform was modernized from Laravel into a single Go Fiber
+          executable backed by PostgreSQL—running smoothly on just 20–35 MB of RAM.
+        </p>
+        <p>
+          A React 19 admin portal powers dynamic form building, regional dashboards and one-click
+          Excel reporting with full API compatibility for the Android client.
+        </p>
+      </div>
+      <div class="sk-pair-art" data-reveal>
+        <div class="sk-device">
+          <img decoding="async" src={src('profile')} alt="SafeKamu Pro officer profile" loading="lazy" />
+        </div>
+        <div class="sk-device sk-secondary" aria-hidden="true">
+          <img decoding="async" src={src('home')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-stack" data-reveal aria-label="Tech stack">
+      <div class="sk-stack-head">
+        <div>
+          <span class="sk-eyebrow">Architecture &amp; Libraries</span>
+          <h3>Tech stack</h3>
+        </div>
+        <Cpu aria-hidden="true" />
+      </div>
+      <ul>
+        {stack.map(([name, desc]) => (
+          <li>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sk-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the app</h2>
+      <p>All eight screens from splash and login to checklists, history and officer profile.</p>
+    </section>
+
+    <section class="sk-marquee" data-reveal aria-label="SafeKamu Pro screen gallery">
+      <div class="sk-track" data-parallax-track>
+        {screens.map((name) => (
+          <div class="sk-device">
+            <img
+              decoding="async"
+              src={src(name)}
+              alt={`SafeKamu Pro ${name.replace('_', ' ')} screen`}
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sk-reflection" data-reveal>
+      <h3>Key takeaway</h3>
+      <div>
+        <p>
+          Building SafeKamu Pro end-to-end meant aligning mobile offline ergonomics with a fast,
+          predictable backend API that stays affordable to host on compact cloud instances.
+        </p>
+        <p>
+          All screenshots above have been anonymized to protect client operational units and
+          personnel records.
+        </p>
+        {project.url && (
+          <a class="pill" href={project.url} target="_blank" rel="noreferrer">
+            Google Play <ArrowUpRight size={18} />
+          </a>
+        )}
+      </div>
+    </section>
+    <slot />
+  </div>
+</safekamu-story>

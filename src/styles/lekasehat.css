@@ -1,0 +1,525 @@
+/* Shared by the standalone story and its copy inside the project dialog. */
+.project-detail.leka-detail {
+  overflow: clip;
+  background: #fbf9f4;
+}
+leka-story {
+  display: block;
+  --sea: #036862;
+  --text: #4d575a;
+  --rule: #203e4127;
+  --gutter: 5.7%;
+  --space: clamp(54px, 6.8cqw, 108px);
+  container: leka / inline-size;
+  color: #162529;
+}
+.lk-progress {
+  position: sticky;
+  top: 0;
+  height: 3px;
+  margin-bottom: -3px;
+  background: #ffbf35;
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 4;
+}
+.lk-device {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 0.48;
+  overflow: hidden;
+  background: white;
+  border-radius: 15% / 7.2%;
+  box-shadow:
+    0 2cqw 3cqw -1cqw #091e2833,
+    0 0.28cqw 0.6cqw #021a2514;
+  container-type: inline-size;
+}
+.lk-device::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 6.2cqw;
+  left: 48.5%;
+  width: 3cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #09171d;
+}
+.lk-device img {
+  display: block;
+  width: 94%;
+  height: 97%;
+  margin: 3% auto;
+  border-radius: 13% / 6.25%;
+  object-fit: cover;
+  object-position: center top;
+}
+.prose.lk-story {
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 0 var(--space);
+  color: inherit;
+}
+.lk-story :is(h1, h2, h3) {
+  text-transform: none;
+  color: inherit;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+  line-height: 1.09;
+}
+.lk-story :is(.lk-intro, .lk-row, .lk-reflection, .lk-explorer, .next) {
+  margin-inline: var(--gutter);
+}
+.lk-intro {
+  padding-block: var(--space) clamp(75px, 11cqw, 174px);
+}
+.lk-eyebrow {
+  display: block;
+  color: var(--text);
+  font-size: clamp(12px, 1.27cqw, 19px);
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.lk-story h1 {
+  white-space: pre-line;
+  font-size: clamp(35px, 6.75cqw, 110px);
+  line-height: 1;
+  letter-spacing: -0.071em;
+  margin-block: 0.24em 0.42em;
+}
+.lk-story p {
+  margin: 0;
+  font-size: clamp(17px, 1.63cqw, 25px);
+  line-height: 1.58;
+  color: var(--text);
+  font-weight: 495;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+.lk-intro p {
+  font-size: clamp(19px, 2.12cqw, 34px);
+  max-width: 37em;
+  line-height: 1.42;
+}
+.lk-intro dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--rule);
+  padding-top: 2.25cqw;
+  margin: 3.7cqw 0 0;
+  gap: 1.6em;
+  font-size: clamp(15px, 1.57cqw, 25px);
+}
+.lk-intro dt {
+  font-size: 0.86em;
+  color: var(--text);
+}
+.lk-intro dd {
+  margin: 0;
+  font-weight: 620;
+}
+.lk-band {
+  margin-inline: 1%;
+  border-radius: clamp(18px, 2.6cqw, 40px);
+  padding: var(--space) 4.7%;
+  background: #e1f3ed;
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 2.3cqw 7%;
+  align-items: center;
+  color: var(--sea);
+}
+.lk-band svg {
+  width: clamp(30px, 3.6cqw, 60px);
+  height: auto;
+  grid-column: 1/-1;
+  stroke-width: 1.75;
+}
+.lk-story h2 {
+  font-size: clamp(33px, 4.15cqw, 68px);
+}
+.lk-band p {
+  font-size: clamp(17px, 1.8cqw, 29px);
+  line-height: 1.42;
+}
+.lk-row,
+.lk-reflection {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding-block: var(--space);
+}
+.lk-row + .lk-row,
+.lk-reflection {
+  border-top: 1px solid var(--rule);
+}
+.lk-row .lk-eyebrow {
+  color: var(--sea);
+  margin-bottom: 1.35em;
+}
+.lk-story h3 {
+  font-size: clamp(26px, 2.65cqw, 42px);
+  margin-bottom: 0.82em;
+}
+.lk-story p + p {
+  margin-top: 1em;
+}
+.lk-patient,
+.lk-scene,
+.lk-offers {
+  position: relative;
+  aspect-ratio: 0.88;
+}
+.lk-patient .lk-device {
+  position: absolute;
+  width: 54%;
+  right: 12%;
+  top: 0;
+  rotate: 5deg;
+}
+/* Scroll the screenshot on its own layer while the status and navigation bars stay put. */
+.lk-scroll-window {
+  position: absolute;
+  inset: 1.5% 3%;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 13% / 6.25%;
+}
+.lk-scroll-window img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+.lk-scroll-window::before,
+.lk-scroll-window::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  background: center top / 100% auto no-repeat;
+}
+.lk-patient:not(.lk-waiting) .lk-scroll-window::before,
+.lk-patient:not(.lk-waiting) .lk-scroll-window::after {
+  background-image: url('/gallery/lekasehat/screens/home.webp');
+}
+.lk-scroll-window::before {
+  top: 0;
+  height: 5.1%;
+}
+.lk-scroll-window::after {
+  bottom: 0;
+  height: 9.1%;
+  background-position: center bottom;
+}
+/* The profile capture includes extra reviews. Keep its CTA at the bottom without stretching the photo. */
+.lk-explorer:not(.lk-waiting) .lk-profile::after {
+  content: '';
+  position: absolute;
+  inset: 1.5% 3%;
+  border-radius: 13% / 6.25%;
+  background: url('/gallery/lekasehat/screens/detail_dokter.webp') bottom center / 100% auto no-repeat;
+  clip-path: inset(81% 0 0);
+}
+.lk-specialties {
+  position: absolute;
+  width: 64%;
+  left: 0;
+  bottom: 19%;
+  rotate: -7deg;
+  box-shadow: 0 1.4cqw 2.4cqw #13242536;
+  aspect-ratio: 2.35;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+  background: #d2fcfa;
+}
+.lk-specialties img {
+  width: 100%;
+  display: block;
+  margin-top: -22.7%;
+}
+.lk-doctor > :first-child {
+  order: 2;
+}
+.lk-scene {
+  margin-left: -14%;
+  aspect-ratio: 1.05;
+  display: grid;
+  place-items: center;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 15% 79%, transparent),
+    linear-gradient(transparent, #000 10% 89%, transparent);
+  mask-composite: intersect;
+  overflow: clip;
+}
+.lk-plane {
+  width: 46%;
+  display: grid;
+  place-items: center;
+  transform: translateY(-5%) perspective(90cqw) rotateX(51deg) rotateZ(-39deg);
+  transform-style: preserve-3d;
+}
+.lk-plane > * {
+  width: 100%;
+  grid-area: 1/1;
+  border-radius: 10% / 5%;
+  box-shadow:
+    0 0.6cqw #bfd1d0,
+    0 2cqw 3cqw #05232a42;
+}
+.lk-plane > img {
+  opacity: 0.64;
+}
+.lk-plane > img:first-child {
+  transform: translateX(-116%);
+}
+.lk-plane > img:last-child {
+  transform: translateX(116%);
+}
+.lk-session {
+  position: relative;
+  transform-style: preserve-3d;
+  background: #c7ffff;
+}
+.lk-session > img {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+.lk-raised {
+  position: absolute;
+  inset: 33.1% 3.1% 51.4%;
+  overflow: hidden;
+  border-radius: 1.25cqw;
+  box-shadow:
+    0 0.3cqw #fff,
+    0 1.7cqw 1.8cqw #09384d55;
+  transform: translateZ(3cqw);
+}
+.lk-raised img {
+  width: 106.62%;
+  margin-left: -3.31%;
+  margin-top: -73.53%;
+  display: block;
+}
+.lk-offers .lk-device {
+  position: absolute;
+  width: 49%;
+  left: 3%;
+  top: 0;
+  rotate: -6deg;
+}
+.lk-offers .lk-device + .lk-device {
+  top: 10%;
+  left: 46%;
+  rotate: 5deg;
+}
+.lk-offers .lk-device:first-child img {
+  object-position: 50% 0%;
+}
+.lk-explorer {
+  display: grid;
+  grid-template-columns: 22% 60%;
+  gap: 4%;
+  padding-block: var(--space);
+  align-items: center;
+}
+.screen-switcher {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.5em;
+}
+.screen-switcher button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0.55em 1em;
+  border-radius: 99px;
+  font-size: clamp(15px, 1.5cqw, 24px);
+  font-weight: 675;
+  transition: background 0.2s;
+}
+.screen-switcher button:hover {
+  background: #eff1eb;
+}
+.screen-switcher button[aria-selected='true'] {
+  background: #d8efe7;
+  color: var(--sea);
+}
+.lk-pair {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  gap: 3.8cqw 10%;
+}
+.lk-pair figure {
+  margin: 0;
+}
+.lk-pair .lk-eyebrow {
+  font-size: clamp(11px, 1.12cqw, 17px);
+  margin-bottom: 1.3em;
+}
+.lk-reflection {
+  align-items: start;
+  grid-template-columns: 0.47fr 1fr;
+  padding-bottom: 0;
+}
+.lk-reflection p:first-child {
+  color: var(--sea);
+  font-size: clamp(22px, 2.4cqw, 39px);
+  font-weight: 625;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+}
+.lk-story .next {
+  margin-top: var(--space);
+}
+@container leka (max-width: 780px) {
+  .lk-intro dl {
+    margin-top: 26px;
+    padding-top: 21px;
+    gap: 16px;
+  }
+  .lk-row,
+  .lk-reflection,
+  .lk-band,
+  .lk-explorer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .lk-story h1 {
+    font-size: clamp(35px, 8.4cqw, 58px);
+  }
+  .lk-story h2 {
+    max-width: 16em;
+  }
+  .lk-band {
+    padding: 38px 4.7%;
+    gap: 16px;
+  }
+  .lk-row .lk-eyebrow {
+    margin-bottom: 1em;
+  }
+  .lk-doctor > :first-child {
+    order: initial;
+  }
+  .lk-row > :last-child {
+    width: min(92%, 390px);
+    margin: 12px auto 0;
+  }
+  .lk-doctor .lk-scene {
+    width: min(100%, 480px);
+    justify-self: center;
+    margin: 0;
+  }
+  .lk-reflection h3 {
+    margin: 0;
+  }
+  .lk-specialties {
+    border-radius: 3cqw;
+  }
+  .lk-pair {
+    grid-column: 1;
+    width: min(100%, 490px);
+    margin: auto;
+    gap: 26px 6%;
+  }
+  .screen-switcher {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2px;
+  }
+  .screen-switcher button {
+    font-size: clamp(13px, 3.5cqw, 17px);
+    padding-inline: 0.75em;
+    gap: 0.4em;
+  }
+}
+@container leka (max-width: 530px) {
+  .lk-intro dl {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .lk-intro dl div {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: baseline;
+  }
+  .lk-intro dt {
+    font-size: 14px;
+  }
+  .lk-pair .lk-eyebrow {
+    letter-spacing: 0;
+    font-size: clamp(9px, 2.55cqw, 12px);
+  }
+}
+@container leka (max-width: 380px) {
+  .screen-switcher svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lk-waiting {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  .lk-story [data-reveal] {
+    transition:
+      opacity 0.66s,
+      translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lk-pair:not([hidden]) .lk-device {
+    animation: lk-rise 0.62s cubic-bezier(0.17, 0.8, 0.22, 1) backwards;
+  }
+  .lk-pair figure:nth-child(2) .lk-device {
+    animation-delay: 0.08s;
+  }
+  /* Keep timeline declarations separate from the animation shorthand in minified builds. */
+  @supports (animation-timeline: view()) {
+    .lk-patient {
+      view-timeline-name: --lk-patient;
+    }
+    .lk-scroll-window img {
+      animation: lk-browse linear both;
+      animation-timeline: --lk-patient !important;
+      animation-range: cover 20% cover 86%;
+    }
+    @keyframes lk-browse {
+      to {
+        transform: translateY(calc(100cqh - 100%));
+      }
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .lk-progress {
+      animation: lk-read linear both;
+      animation-timeline: scroll(nearest block) !important;
+    }
+    @keyframes lk-read {
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+  .lk-raised {
+    transition: transform 1s 0.4s cubic-bezier(0.18, 0.86, 0.21, 1);
+  }
+  .lk-waiting .lk-raised {
+    transform: translateZ(0);
+  }
+}
+@keyframes lk-rise {
+  from {
+    opacity: 0;
+    translate: 0 24%;
+  }
+}

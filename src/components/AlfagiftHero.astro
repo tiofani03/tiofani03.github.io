@@ -1,0 +1,63 @@
+---
+import Phone from '@lucide/astro/icons/phone'
+import CheckCheck from '@lucide/astro/icons/check-check'
+interface Props {
+  still?: boolean
+}
+const { still = false } = Astro.props
+const Hero = still ? 'div' : 'alfagift-hero'
+const bars = [8, 15, 10, 21, 31, 17, 10, 20, 27, 13, 22, 11, 7, 16, 23, 10, 6, 14, 24, 31, 14, 8, 16, 9]
+---
+
+<Hero class="ag-hero" aria-hidden="true">
+  <div class="ag-signal">
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+  <div class="ag-scene" lang="id">
+    <div class="ag-handset">
+      <div class="ag-glass">
+        <img src="/gallery/alfagift/conversation.webp" alt="" />
+        <div class="ag-messages">
+          <span>Halo, Kak!</span>
+          <span>
+            Es kopinya bisa less sugar? <CheckCheck />
+          </span>
+          <span>Bisa, Kak. Saya telepon sebentar ya.</span>
+          <span>
+            <Phone /> Panggilan Suara Masuk
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="ag-float-order">
+      <img src="/gallery/alfagift/cart.webp" alt="" />
+    </div>
+    <div class="ag-float-call">
+      <div class="ag-voice">
+        <Phone />
+        <strong>Alfamart</strong>
+        <span data-countdown>05:00</span>
+      </div>
+      <div class="ag-wave">
+        {bars.map((size, i) => (
+          <i style={'height:' + size * 3 + '%;animation-delay:-' + i * 0.13 + 's'}></i>
+        ))}
+      </div>
+      <div class="ag-hangup">
+        <Phone />
+      </div>
+      <svg
+        class="ag-rays"
+        viewBox="0 0 60 60"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="7"
+        stroke-linecap="round"
+      >
+        <path d="M7 25 12 7M23 32 45 10M32 48 53 43" />
+      </svg>
+    </div>
+  </div>
+</Hero>

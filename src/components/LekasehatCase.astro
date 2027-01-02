@@ -1,0 +1,247 @@
+---
+import FeaturedArt from './FeaturedArt.astro'
+import { stories, type Project } from '../data/work'
+import profile from '../data/profile.json'
+import HeartPulse from '@lucide/astro/icons/heart-pulse'
+import Stethoscope from '@lucide/astro/icons/stethoscope'
+import UserRound from '@lucide/astro/icons/user-round'
+import Pill from '@lucide/astro/icons/pill'
+import Layers from '@lucide/astro/icons/layers'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const { title, period } = stories[project.slug]
+const job = profile.experience.find((item) => item.slug === project.slug)!
+const src = (name: string) => '/gallery/lekasehat/screens/' + name + '.webp'
+const products = [
+  {
+    id: 'user',
+    name: 'User',
+    icon: UserRound,
+    screens: [
+      ['doctor_list', 'Find a specialist'],
+      ['detail_dokter', 'Doctor profile'],
+    ],
+  },
+  {
+    id: 'doctor',
+    name: 'Doctor',
+    icon: Stethoscope,
+    screens: [
+      ['dokter_transaksi', 'Consultations'],
+      ['dokter_detail_transaksi', 'Consultation details'],
+    ],
+  },
+  {
+    id: 'pharmacy',
+    name: 'Pharmacy',
+    icon: Pill,
+    screens: [
+      ['dan_apotek_resep', 'Prescription'],
+      ['apotek_home', 'Pharmacy bids'],
+    ],
+  },
+]
+---
+
+<leka-story>
+  <div class="lk-progress" aria-hidden="true"></div>
+  <FeaturedArt project={project} detail />
+  <div class="prose lk-story">
+    <div class="lk-intro">
+      <span class="lk-eyebrow">Case study · {project.title}</span>
+      <h1 id="detail-title">{title.replace(', ', ',\n')}</h1>
+      <p>
+        I worked on three Android apps that help patients find a doctor, book a consultation and compare
+        offers from pharmacies that can fill their prescription.
+      </p>
+      <dl data-reveal>
+        <div>
+          <dt>Company</dt>
+          <dd>{job.company}</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>{job.role}</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd>{period}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="lk-band" data-reveal>
+      <HeartPulse aria-hidden="true" />
+      <h2>From consultation to prescription</h2>
+      <p>
+        How Lekasehat User, Lekasehat Dokter and Lekasehat Apotek work together, from finding a
+        specialist to comparing pharmacy offers.
+      </p>
+    </section>
+
+    <section class="lk-row">
+      <div data-reveal>
+        <span class="lk-eyebrow">01 / Lekasehat User</span>
+        <h3>Finding the right care</h3>
+        <p>
+          Patients could browse specialties, start a consultation and look for a pharmacy in the same
+          app. I built pharmacy search with WebSocket and added pagination so people could browse results
+          as they loaded.
+        </p>
+        <p>
+          I worked with product owners and designers on early feature research, added layers of Android
+          security and managed Google Play releases.
+        </p>
+      </div>
+      <div class="lk-patient" data-reveal>
+        <div class="lk-device">
+          <div class="lk-scroll-window">
+            <img
+              decoding="async"
+              loading="lazy"
+              width="640"
+              height="2923"
+              src={src('home')}
+              alt="Consultation options and health articles on the patient home screen"
+            />
+          </div>
+        </div>
+        <div class="lk-specialties" aria-hidden="true">
+          <img decoding="async" src={src('doctor_list')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="lk-row lk-doctor">
+      <div data-reveal>
+        <span class="lk-eyebrow">02 / Lekasehat Dokter</span>
+        <h3>Managing consultations</h3>
+        <p>
+          Doctors used the transaction screen to see who was waiting, check the consultation time and
+          review previous sessions. I built features in Kotlin using MVVM and helped protect sensitive
+          data.
+        </p>
+        <p>
+          I used Firebase Crashlytics to investigate production issues, researched referral features and
+          led releases for the doctor app.
+        </p>
+      </div>
+      <div class="lk-scene" data-reveal>
+        <div class="lk-plane">
+          <img decoding="async" src={src('dokter_login')} alt="" loading="lazy" />
+          <div class="lk-session">
+            <img
+              decoding="async"
+              src={src('dokter_transaksi')}
+              alt="Scheduled consultations in Lekasehat Dokter"
+            />
+            <div class="lk-raised" aria-hidden="true">
+              <img decoding="async" src={src('dokter_transaksi')} alt="" />
+            </div>
+          </div>
+          <img decoding="async" src={src('splash_screen')} alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="lk-row">
+      <div data-reveal>
+        <span class="lk-eyebrow">03 / Lekasehat Apotek</span>
+        <h3>Making an offer on a prescription</h3>
+        <p>
+          When a prescription arrived, a pharmacy could check which medicines it had in stock and quote a
+          price. Patients could then compare offers by availability, distance and cost.
+        </p>
+        <p>
+          I built the bidding flow with WebSocket, implemented voucher transactions and used CameraX to
+          let pharmacy staff scan prescriptions.
+        </p>
+      </div>
+      <div class="lk-offers" data-reveal>
+        <div class="lk-device">
+          <img
+            decoding="async"
+            src={src('detail_prescription')}
+            alt="Prescription details with medicine availability"
+            loading="lazy"
+          />
+        </div>
+        <div class="lk-device">
+          <img
+            decoding="async"
+            src={src('bidding_prescription')}
+            alt="Pharmacy offers with distance, price and availability"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="lk-band" data-reveal>
+      <Layers aria-hidden="true" />
+      <h2>Inside the apps</h2>
+      <p>
+        Follow a patient choosing a doctor, a doctor reviewing a consultation and a pharmacy responding
+        to a prescription.
+      </p>
+    </section>
+    <section class="lk-explorer" data-reveal aria-label="Product screens">
+      <div class="screen-switcher" role="tablist" aria-label="Explore Lekasehat products" hidden>
+        {products.map(({ id, name, icon: Icon }, i) => (
+          <button
+            type="button"
+            id={'lk-tab-' + id}
+            role="tab"
+            aria-controls={'lk-' + id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-screen={id}
+          >
+            <Icon size={19} aria-hidden="true" />
+            {name}
+          </button>
+        ))}
+      </div>
+      {products.map(({ id, name, screens }) => (
+        <div
+          class="lk-pair"
+          data-panel={id}
+          id={'lk-' + id}
+          role="tabpanel"
+          aria-labelledby={'lk-tab-' + id}
+        >
+          {screens.map(([file, caption]) => (
+            <figure>
+              <figcaption class="lk-eyebrow">{caption}</figcaption>
+              <div class:list={['lk-device', { 'lk-profile': file === 'detail_dokter' }]}>
+                <img
+                  decoding="async"
+                  src={src(file)}
+                  alt={'Lekasehat ' + name + ' — ' + caption}
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </section>
+    <section class="lk-reflection" data-reveal>
+      <h3>What I learned</h3>
+      <div>
+        <p>
+          Working across all three apps taught me to follow a feature from one person to the next. A
+          pharmacy’s stock update, for example, changes which offer a patient can use.
+        </p>
+        <p>
+          I learned to treat data protection, crash monitoring and careful releases as part of the care
+          experience.
+        </p>
+      </div>
+    </section>
+    <slot />
+  </div>
+</leka-story>
